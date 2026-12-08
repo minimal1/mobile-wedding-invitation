@@ -1,0 +1,33 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  margin-inline: auto;
+  max-width: var(--layout-max-width, 440px);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  top: -24px;
+  width: var(--size);
+  height: calc(var(--size) * 0.8);
+  border-radius: 80% 0 80% 0;
+  background: linear-gradient(135deg, #fff 0%, color-mix(in oklch, var(--theme-accent, #d099a1) 45%, #fff) 100%);
+  opacity: 0.75;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    translate: var(--drift) calc(100dvh + 48px);
+    rotate: var(--spin);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    display: none;
+  }
+}

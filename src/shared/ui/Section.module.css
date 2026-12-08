@@ -1,0 +1,48 @@
+.section {
+  padding: 64px 20px;
+  text-align: center;
+  background: var(--theme-bg-default);
+
+  &[data-tone='primary'] {
+    background: var(--theme-bg-primary);
+  }
+  &[data-tone='secondary'] {
+    background: var(--theme-bg-secondary);
+  }
+}
+
+/* 스크롤에 맞춰 떠오르는 효과 (JS 없이 scroll-driven animation) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section > * {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+.eng {
+  margin-bottom: 8px;
+  font-family: var(--font-eng);
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--theme-text-secondary);
+}
+
+.title {
+  margin-bottom: 32px;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--theme-text-heading);
+}

@@ -1,0 +1,44 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--theme-line, #e5e5e5);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--theme-text-body, #1a1a1a);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+
+  &[data-kakao] {
+    border-color: #fee500;
+    background: #fee500;
+    color: #191919;
+  }
+}
+
+/* 어르신용: 한 줄에 하나, 크게 */
+.row[data-size='large'] {
+  display: grid;
+  gap: 12px;
+
+  & .btn {
+    min-height: 60px;
+    border: 2px solid var(--accent, #7c2d12);
+    border-radius: 14px;
+    color: var(--accent, #7c2d12);
+    font-size: 1em;
+    font-weight: 800;
+
+    &[data-kakao] {
+      border-color: #fee500;
+      color: #191919;
+    }
+  }
+}

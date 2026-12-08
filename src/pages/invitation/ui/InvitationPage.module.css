@@ -1,0 +1,76 @@
+/* 테마: 참고 레포의 3가지 (variables.css) */
+.page {
+  --font-heading: 'Gowun Batang', 'Noto Serif KR', serif;
+  --font-body: 'Gowun Batang', 'Noto Serif KR', serif;
+  --font-eng: 'Cormorant Garamond', 'Gowun Batang', serif;
+
+  --theme-text-body: #1a1a1a;
+  --theme-text-heading: #1a1a1a;
+  --theme-text-secondary: #ad868b;
+  --theme-text-muted: #9a9a9a;
+  --theme-accent: #d099a1;
+  --theme-sunday: #d099a1;
+  --theme-bg-default: #ffffff;
+  --theme-bg-primary: #f9f9f9;
+  --theme-bg-secondary: #f8f5f3;
+  --theme-line: #e8e2e0;
+
+  position: relative;
+  max-width: var(--layout-max-width);
+  min-height: 100dvh;
+  margin-inline: auto;
+  overflow-x: clip;
+  background: var(--theme-bg-default);
+  color: var(--theme-text-body);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  word-break: keep-all;
+  box-shadow: 0 0 24px rgb(0 0 0 / 0.2);
+}
+
+.page[data-theme='classic'] {
+  --theme-text-heading: #1d3557;
+  --theme-text-secondary: #a8873f;
+  --theme-accent: #c5a059;
+  --theme-sunday: #c0392b;
+  --theme-bg-primary: #f7f8fa;
+  --theme-bg-secondary: #f3f5f7;
+  --theme-line: #e3e6ea;
+}
+
+.page[data-theme='modern'] {
+  --font-heading: 'Noto Serif KR', serif;
+  --theme-text-secondary: #555;
+  --theme-accent: #333;
+  --theme-sunday: #888;
+  --theme-bg-primary: #fafafa;
+  --theme-bg-secondary: #f0f0f0;
+  --theme-line: #e5e5e5;
+}
+
+.note {
+  margin: -16px 0 28px;
+  font-size: 0.88rem;
+  color: var(--theme-text-muted);
+}
+
+.footer {
+  padding: 40px 20px calc(48px + env(safe-area-inset-bottom));
+  background: var(--theme-bg-secondary);
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: var(--theme-text-muted);
+}
+
+.elderLink {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 10px 20px;
+  border: 1px solid var(--theme-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--theme-text-body);
+  font-size: 0.9rem;
+  text-decoration: none;
+}

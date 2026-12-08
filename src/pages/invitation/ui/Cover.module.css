@@ -1,0 +1,47 @@
+.cover {
+  background: var(--theme-bg-default);
+  text-align: center;
+}
+
+.photo {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.info {
+  padding: 28px 20px 36px;
+}
+
+.eng {
+  font-family: var(--font-eng);
+  font-size: 0.9rem;
+  font-style: italic;
+  letter-spacing: 0.12em;
+  color: var(--theme-text-secondary);
+}
+
+.names {
+  margin-top: 10px;
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--theme-text-heading);
+
+  & span {
+    margin-inline: 10px;
+    font-size: 0.9rem;
+    vertical-align: 0.15em;
+  }
+}
+
+.when {
+  display: inline-block;
+  min-width: 220px;
+  margin-top: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--theme-line);
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: var(--theme-text-secondary);
+}

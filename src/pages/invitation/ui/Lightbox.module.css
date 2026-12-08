@@ -1,0 +1,107 @@
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: rgb(0 0 0 / 0.95);
+  color: #fff;
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 0.95);
+  }
+  &[open] {
+    animation: fade-in 0.25s ease;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.slide {
+  flex: 0 0 100%;
+  display: grid;
+  place-items: center;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  padding: 64px 12px;
+}
+
+.image {
+  max-width: min(100%, 560px);
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+/* 플레이스홀더는 고정 크기로 */
+.slide > div.image {
+  width: min(100%, 420px);
+  aspect-ratio: 3 / 4;
+  height: auto;
+}
+
+.counter {
+  position: absolute;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  translate: -50% 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.close,
+.nav {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close {
+  top: max(12px, env(safe-area-inset-top));
+  right: 12px;
+}
+
+.nav {
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 2.8rem;
+
+  &:disabled {
+    opacity: 0.2;
+  }
+}
+.prev {
+  left: 4px;
+}
+.next {
+  right: 4px;
+}

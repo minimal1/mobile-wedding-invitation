@@ -1,0 +1,20 @@
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 사진이 아직 없을 때 (참고 레포처럼 회색 박스 + 이름) */
+.placeholder {
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 10px, rgb(0 0 0 / 0.025) 10px 20px),
+    color-mix(in oklch, var(--theme-accent, #d099a1) 14%, #eeeae8);
+  color: color-mix(in oklch, var(--theme-accent, #d099a1) 60%, #555);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}

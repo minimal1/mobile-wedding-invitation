@@ -1,0 +1,94 @@
+.date {
+  margin-bottom: 28px;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+.calendar {
+  max-width: 300px;
+  margin: 0 auto;
+  padding-block: 22px;
+  border-block: 1px solid var(--theme-line);
+}
+
+.month {
+  margin-bottom: 18px;
+  font-family: var(--font-eng);
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 8px;
+  font-size: 0.88rem;
+}
+
+.week {
+  padding-bottom: 6px;
+  font-size: 0.8rem;
+  color: var(--theme-text-muted);
+
+  &:first-child {
+    color: var(--theme-sunday);
+  }
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
+
+  &[data-sunday='true'] {
+    color: var(--theme-sunday);
+  }
+  &[data-wedding='true'] {
+    background: var(--theme-accent);
+    color: #fff;
+    font-weight: 700;
+  }
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.unit {
+  display: grid;
+  min-width: 62px;
+  padding: 10px 6px;
+  border: 1px solid var(--theme-line);
+  border-radius: 8px;
+  background: var(--theme-bg-default);
+
+  & b {
+    font-family: var(--font-eng);
+    font-size: 1.35rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--theme-accent);
+  }
+  & span {
+    font-size: 0.72rem;
+    color: var(--theme-text-muted);
+  }
+}
+
+.dday {
+  margin-top: 22px;
+  font-size: 0.95rem;
+
+  & em {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--theme-accent);
+  }
+}

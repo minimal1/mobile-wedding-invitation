@@ -1,0 +1,47 @@
+import { copyText, showToast } from '@/shared/lib';
+import { buildShareUrl, kakaoShare, nativeShare } from '../model/share';
+import styles from './ShareButtons.module.css';
+
+interface Props {
+  /** 공유할 라우트 경로 */
+  path: string;
+  title: string;
+  text: string;
+  /** 비우면 카카오톡 버튼을 숨깁니다 */
+  kakaoAppKey?: string;
+  /** 어르신용은 크게 */
+  size?: 'normal' | 'large';
+}
+
+export function ShareButtons({ path, title, text, kakaoAppKey, size = 'normal' }: Props) {
+  const url = () => buildShareUrl(path);
+
+  const share = async () => {
+    const ok = await nativeShare({ title, text, url: url() });
+    if (!ok) await copyText(url(), '링크가 복사되었습니다');
+  };
+
+  const kakao = async () => {
+    try {
+      await kakaoShare(kakaoAppKey!, { title, description: text, url: url() });
+    } catch {
+      showToast('카카오톡 공유를 불러오지 못했습니다');
+    }
+  };
+
+  return (
+    <div className={styles.row} data-size={size}>
+      {kakaoAppKey && (
+        <button type="button" className={styles.btn} data-kakao onClick={kakao}>
+          카카오톡 공유
+        </button>
+      )}
+      <button type="button" className={styles.btn} onClick={share}>
+        공유하기
+      </button>
+      <button type="button" className={styles.btn} onClick={() => copyText(url(), '링크가 복사되었습니다')}>
+        링크 복사
+      </button>
+    </div>
+  );
+}
