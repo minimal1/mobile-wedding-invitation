@@ -1,7 +1,7 @@
 import type { WeddingConfig } from '../model/types';
 
 /**
- * ✏️ 청첩장 정보는 이 파일만 고치면 됩니다. (지금은 모두 플레이스홀더)
+ * ✏️ 청첩장 정보는 이 파일만 고치면 됩니다. (이름·날짜·장소·교통은 채움, 전화·계좌·인사말 등은 아직 플레이스홀더)
  * 참고 레포(mobile-wedding-card-skill)의 data/config.json 과 같은 역할이며,
  * 친구용(#/)과 어르신용(#/elder)이 이 데이터를 함께 씁니다.
  */
@@ -9,35 +9,37 @@ export const weddingConfig: WeddingConfig = {
   theme: 'rose',
 
   groom: {
-    lastName: '김',
-    firstName: '신랑',
-    relation: '장남',
+    lastName: '전',
+    firstName: '철민',
+    relation: '아들',
     phone: '010-0000-0000',
-    father: { name: '신랑아버지', phone: '010-0000-0000' },
-    mother: { name: '신랑어머니', phone: '010-0000-0000' },
+    father: { name: '전성권', phone: '010-0000-0000' },
+    mother: { name: '장경자', phone: '010-0000-0000' },
   },
   bride: {
-    lastName: '이',
-    firstName: '신부',
-    relation: '장녀',
+    lastName: '진',
+    firstName: '수연',
+    relation: '딸',
     phone: '010-0000-0000',
-    father: { name: '신부아버지', phone: '010-0000-0000' },
-    mother: { name: '신부어머니', deceased: false, phone: '010-0000-0000' },
+    father: { name: '진원호', phone: '010-0000-0000' },
+    mother: { name: '고정남', deceased: false, phone: '010-0000-0000' },
   },
 
-  dateTime: '2027-05-15T12:30:00+09:00',
+  dateTime: '2027-04-24T15:00:00+09:00',
 
   venue: {
-    name: 'OOO 웨딩홀',
-    hall: '0층 OO홀',
-    address: '서울특별시 OO구 OO로 000',
+    name: '세종대왕기념관 궁중의례원',
+    hall: '전통혼례',
+    address: '서울특별시 동대문구 회기로 56',
     tel: '02-000-0000',
   },
 
   transport: [
-    { title: '지하철', lines: ['O호선 OO역 0번 출구 (도보 약 0분)'] },
+    { title: '지하철', lines: ['6호선 고려대역 3번 출구 (도보 약 5~10분)', '1호선 청량리역 2번 출구 (도보 약 20분)'] },
+    { title: '셔틀버스', lines: ['청량리역 · 고려대역에서 운행', '타는 곳 OO · 시간 OO'] },
     { title: '버스', lines: ["'OO' 정류장 하차", '간선 000, 000 · 지선 0000'] },
-    { title: '자가용 · 주차', lines: ["내비게이션에 'OOO 웨딩홀' 검색", '건물 지하 주차장 0시간 무료'] },
+    { title: '자가용 · 주차', lines: ["내비게이션에 '세종대왕기념관' 검색", '기념관 주차장 (약 500대) 0시간 무료'] },
+    { title: '피로연', lines: ['혼례장 뒤편 세종대왕기념관 2층'] },
   ],
 
   greeting: [
@@ -51,14 +53,14 @@ export const weddingConfig: WeddingConfig = {
 
   accounts: {
     groom: [
-      { relation: '신랑', bank: 'OO은행', number: '000-0000-0000-00', holder: '김신랑' },
-      { relation: '아버지', bank: 'OO은행', number: '000-0000-0000-00', holder: '신랑아버지' },
-      { relation: '어머니', bank: 'OO은행', number: '000-0000-0000-00', holder: '신랑어머니' },
+      { relation: '신랑', bank: 'OO은행', number: '000-0000-0000-00', holder: '전철민' },
+      { relation: '아버지', bank: 'OO은행', number: '000-0000-0000-00', holder: '전성권' },
+      { relation: '어머니', bank: 'OO은행', number: '000-0000-0000-00', holder: '장경자' },
     ],
     bride: [
-      { relation: '신부', bank: 'OO은행', number: '000-0000-0000-00', holder: '이신부' },
-      { relation: '아버지', bank: 'OO은행', number: '000-0000-0000-00', holder: '신부아버지' },
-      { relation: '어머니', bank: 'OO은행', number: '000-0000-0000-00', holder: '신부어머니' },
+      { relation: '신부', bank: 'OO은행', number: '000-0000-0000-00', holder: '진수연' },
+      { relation: '아버지', bank: 'OO은행', number: '000-0000-0000-00', holder: '진원호' },
+      { relation: '어머니', bank: 'OO은행', number: '000-0000-0000-00', holder: '고정남' },
     ],
   },
 
