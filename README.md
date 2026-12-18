@@ -1,18 +1,21 @@
 # 모바일 청첩장 (친구용 + 어르신용)
 
-[mobile-wedding-card-skill](https://github.com/unoShin/mobile-wedding-card-skill) 의 섹션 구성과 디자인(Romantic Rose / Classic / Modern 테마)을
+[mobile-wedding-card-skill](https://github.com/unoShin/mobile-wedding-card-skill) 의 섹션 구성을
 React 19 + Vite 8 + TypeScript 7 + FSD 로 다시 만든 정적 사이트입니다. 백엔드 없이 GitHub Pages 로 배포합니다.
+친구용 화면은 장식을 줄이고 여백을 넉넉히 둔 디자인입니다 (따뜻한 오프화이트 바탕, 짙은 회색 글씨, 황토빛 주황 포인트, Pretendard).
 
 | 주소 | 내용 |
 | --- | --- |
-| `#/` | 친구용: 메인 사진 → 인사말/혼주 → 달력·D-Day → 갤러리(스와이프) → 오시는 길 → 계좌 → 공유, 꽃잎 효과, 배경음악(선택) |
+| `#/` | 친구용: 표지 사진 → 인사말/혼주 → 예식 일시·남은 날 → 갤러리(옆으로 넘기기, 크게 보기) → 오시는 길(선 약도·지도 앱) → 계좌 → 공유, 배경음악·꽃잎(선택) |
 | `#/elder` | 어르신용: 큰 글씨(3단계 조절), 날짜·장소·이름·오시는 길을 큰 카드로, 큰 버튼 (길찾기/전화/계좌 복사) |
 
 참고 레포의 RSVP·방명록은 백엔드가 필요해서 넣지 않았습니다.
 
 ## 정보 바꾸기
 - 모든 정보: `src/entities/wedding/config/wedding-config.ts` (현재 플레이스홀더)
-  - `theme`: `'rose' | 'classic' | 'modern'`
+  - `theme`: `'warm'`(기본) `| 'rose' | 'classic' | 'modern'` (구성은 같고 색만 바뀜)
+  - `greetingTitle` / `greetingSub` / `greeting`: 인사말 구역의 큰 제목 / 보조 문구 / 본문
+  - `venue.routeMap`: 오시는 길 선 약도의 양쪽 역과 소요 시간 (비우면 약도 숨김)
   - `bgm`: `public/` 에 mp3 를 넣고 `'./bgm.mp3'` 처럼 입력 (비우면 버튼 숨김)
   - `kakaoAppKey`: 카카오 JavaScript 키 (비우면 카카오 버튼 숨김)
 - 카카오톡 미리보기 제목/설명: `index.html` 의 `<title>`, `og:*` / 이미지: `public/og.png`
@@ -39,6 +42,6 @@ src/
   widgets/    account-list (두 페이지 공용 계좌 아코디언)
   features/   share-invitation (공유하기/링크 복사/카카오톡)
   entities/   wedding (정보·날짜 포맷), photo (사진 목록·이미지)
-  shared/     ui(Section, Toaster, Petals), lib(복사, 토스트, 타이머), config(경로)
+  shared/     ui(Section: 머리말·제목·보조 문구 위계, Toaster, Petals), lib(복사, 토스트, 타이머), config(경로)
 ```
 한 페이지에서만 쓰는 섹션은 FSD 2.1 권장(pages first)대로 페이지 안에 둡니다.

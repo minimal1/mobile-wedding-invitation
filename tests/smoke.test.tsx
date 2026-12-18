@@ -19,15 +19,16 @@ afterEach(cleanup);
 const { groom, bride, venue } = weddingConfig;
 
 describe('모든 페이지가 빈 화면 없이 그려진다', () => {
-  it('친구용: 참고 레포의 섹션 구성', async () => {
+  it('친구용: 표지 → 인사말 → 일시 → 갤러리 → 오시는 길 → 계좌 → 공유', async () => {
     await renderAt('#/');
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(fullName(groom));
-    for (const title of ['소중한 분들을 초대합니다', '우리의 소중한 순간', '오시는 길', '마음 전하실 곳', '청첩장 공유하기']) {
-      expect(screen.getByRole('heading', { name: title })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(groom.firstName);
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent ?? '');
+    for (const title of [weddingConfig.greetingTitle.join(''), '오후 3시', '우리의 시간', '궁중의례원', '전해 주세요', '청첩장 공유하기']) {
+      expect(headings.some((h) => h.includes(title))).toBe(true);
     }
-    expect(screen.getByRole('grid', { name: /달력/ })).toBeTruthy();
     expect(screen.getAllByRole('button', { name: /크게 보기/ }).length).toBeGreaterThan(0);
-    expect(screen.getByText('신랑측 계좌번호')).toBeTruthy();
+    expect(screen.getByRole('img', { name: /도보/ })).toBeTruthy();
+    expect(screen.getByText('신랑 측')).toBeTruthy();
   });
 
   it('어르신용: 핵심 정보 4가지 (일자, 장소, 이름, 오시는 길)', async () => {

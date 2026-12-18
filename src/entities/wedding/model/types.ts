@@ -22,6 +22,15 @@ export interface Venue {
   hall: string;
   address: string;
   tel: string;
+  /** 오시는 길의 선 약도: 왼쪽·오른쪽 역과 예식장까지 가는 방법 (비우면 약도를 숨깁니다) */
+  routeMap?: { left: RouteStop; right: RouteStop };
+}
+
+export interface RouteStop {
+  /** 예: 고려대역 */
+  name: string;
+  /** 선 위에 보이는 설명. 예: 도보 약 10분 */
+  note: string;
 }
 
 export interface Transport {
@@ -38,10 +47,10 @@ export interface Account {
   holder: string;
 }
 
-export type ThemeName = 'rose' | 'classic' | 'modern';
+export type ThemeName = 'warm' | 'rose' | 'classic' | 'modern';
 
 export interface WeddingConfig {
-  /** 친구용 디자인 테마 (참고 레포의 3가지 테마) */
+  /** 친구용 색 테마. warm 이 기본(오프화이트 + 황토빛 주황), 나머지는 참고 레포의 3가지 색 */
   theme: ThemeName;
   groom: Person;
   bride: Person;
@@ -49,7 +58,11 @@ export interface WeddingConfig {
   dateTime: string;
   venue: Venue;
   transport: Transport[];
-  /** 친구용 인사말 */
+  /** 친구용 인사말 구역의 큰 제목 (줄마다 한 항목) */
+  greetingTitle: string[];
+  /** 큰 제목 아래 회색 보조 문구 */
+  greetingSub: string[];
+  /** 친구용 인사말 본문 */
   greeting: string[];
   /** 어르신용 인사말 (짧고 정중하게) */
   elderGreeting: string[];

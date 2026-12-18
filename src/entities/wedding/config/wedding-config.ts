@@ -6,7 +6,7 @@ import type { WeddingConfig } from '../model/types';
  * 친구용(#/)과 어르신용(#/elder)이 이 데이터를 함께 씁니다.
  */
 export const weddingConfig: WeddingConfig = {
-  theme: 'rose',
+  theme: 'warm',
 
   groom: {
     lastName: '전',
@@ -32,6 +32,10 @@ export const weddingConfig: WeddingConfig = {
     hall: '전통혼례',
     address: '서울특별시 동대문구 회기로 56',
     tel: '02-000-0000',
+    routeMap: {
+      left: { name: '고려대역', note: '도보 약 10분' },
+      right: { name: '청량리역', note: '도보 약 20분 · 셔틀' },
+    },
   },
 
   transport: [
@@ -42,12 +46,14 @@ export const weddingConfig: WeddingConfig = {
     { title: '피로연', lines: ['혼례장 뒤편 세종대왕기념관 2층'] },
   ],
 
+  // 인사말은 아직 예시 문구예요
+  greetingTitle: ['함께 걷는', '첫걸음에.'],
+  greetingSub: ['전통 혼례로 올리는 저희의 시작을', '가까이서 지켜봐 주세요.'],
   greeting: [
-    '평생을 같이하고 싶은 사람을 만났습니다.',
-    '서로 아껴주고 이해하며',
-    '사랑을 베풀며 살고 싶습니다.',
-    '저희 약속 위에 따뜻한 격려로 축복해 주셔서',
-    '힘찬 출발의 디딤이 되어 주십시오.',
+    '서로 다른 길을 걸어온 두 사람이',
+    '이제 같은 길을 함께 걷고자 합니다.',
+    '오셔서 따뜻하게 축복해 주시면',
+    '더없는 기쁨이겠습니다.',
   ],
   elderGreeting: ['귀한 걸음 하시어', '저희 두 사람의 새 출발을', '축복해 주시면 감사하겠습니다.'],
 
@@ -66,5 +72,5 @@ export const weddingConfig: WeddingConfig = {
 
   bgm: '',
   kakaoAppKey: '',
-  petals: true,
+  petals: false,
 };

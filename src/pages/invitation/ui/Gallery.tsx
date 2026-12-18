@@ -1,21 +1,32 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { galleryPhotos, PhotoImage } from '@/entities/photo';
-import { Lightbox } from './Lightbox';
 import { Section } from '@/shared/ui';
 import styles from './Gallery.module.css';
+import { Lightbox } from './Lightbox';
 
-const FIRST = 9;
-
-/** 4. 갤러리: 3열 격자 + 더보기 + 크게 보기(스와이프) */
+/** 4. 갤러리: 옆으로 넘기는 사진 띠 + 이전/다음 버튼 + 누르면 크게 보기 */
 export function Gallery() {
-  const [expanded, setExpanded] = useState(false);
+  const stripRef = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState<number | null>(null);
-  const shown = expanded ? galleryPhotos : galleryPhotos.slice(0, FIRST);
+
+  const step = (dir: number) => {
+    const s = stripRef.current;
+    if (s) s.scrollBy({ left: dir * s.clientWidth * 0.82, behavior: 'smooth' });
+  };
 
   return (
-    <Section eng="Gallery" title="우리의 소중한 순간">
-      <ul className={styles.grid}>
-        {shown.map((p, i) => (
+    <Section eyebrow="갤러리" title="우리의 시간." tone="band" className={styles.section}>
+      <ul
+        ref={stripRef}
+        className={styles.strip}
+        tabIndex={0}
+        aria-label="사진 넘겨 보기"
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowLeft') step(-1);
+          if (e.key === 'ArrowRight') step(1);
+        }}
+      >
+        {galleryPhotos.map((p, i) => (
           <li key={p.id}>
             <button type="button" className={styles.item} onClick={() => setOpen(i)} aria-label={`${p.label} 크게 보기`}>
               <PhotoImage photo={p} variant="thumb" />
@@ -23,11 +34,14 @@ export function Gallery() {
           </li>
         ))}
       </ul>
-      {!expanded && galleryPhotos.length > FIRST && (
-        <button type="button" className={styles.more} onClick={() => setExpanded(true)}>
-          사진 더보기
+      <div className={styles.nav}>
+        <button type="button" onClick={() => step(-1)} aria-label="이전 사진">
+          ‹
         </button>
-      )}
+        <button type="button" onClick={() => step(1)} aria-label="다음 사진">
+          ›
+        </button>
+      </div>
       <Lightbox photos={galleryPhotos} index={open} onClose={() => setOpen(null)} />
     </Section>
   );

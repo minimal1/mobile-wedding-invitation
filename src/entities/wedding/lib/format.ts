@@ -30,6 +30,12 @@ export function formatDotDate(iso: string) {
   return `${p.year}. ${String(p.month).padStart(2, '0')}. ${String(p.day).padStart(2, '0')}. ${p.weekday.toUpperCase()}`;
 }
 
+/** 연도 없이: 4월 24일 토요일 */
+export function formatShortDate(iso: string) {
+  const p = kstParts(iso);
+  return `${p.month}월 ${p.day}일 ${p.weekday}요일`;
+}
+
 /** 식까지 남은 날 (당일 0, 지나면 음수) */
 export function daysUntil(iso: string, now = new Date()) {
   const p = kstParts(iso);

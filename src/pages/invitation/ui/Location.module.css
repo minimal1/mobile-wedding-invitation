@@ -1,83 +1,99 @@
-.name {
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
-  font-weight: 600;
-
-  & small {
-    margin-left: 6px;
-    font-size: 0.9rem;
-    font-weight: 400;
-  }
-}
-
-.address {
-  display: grid;
-  margin: 6px 0 22px;
-  font-size: 0.88rem;
-  color: var(--theme-text-muted);
+.tel {
+  margin-top: 8px;
+  font-size: 15px;
 
   & a {
-    color: inherit;
+    color: var(--theme-text-muted);
+    text-underline-offset: 3px;
   }
 }
 
+/* 선은 얇지 않게 (3px) */
 .map {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: 1px solid var(--theme-line);
-  border-radius: 8px;
-  background: #eee;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 56px 0 40px;
+  overflow: visible;
+  color: var(--theme-text-body);
 
-  & iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
+  & line {
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
   }
+  & text {
+    font-size: 12px;
+    font-weight: 400;
+    text-anchor: middle;
+    fill: var(--theme-text-secondary);
+  }
+}
+
+.stop {
+  fill: var(--theme-bg-default);
+  stroke: currentColor;
+  stroke-width: 3;
+}
+
+.here {
+  fill: var(--theme-accent);
+}
+
+.map .hereLabel {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--theme-text-body);
 }
 
 .buttons {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  margin: 14px 0 34px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 40px;
 
   & > * {
     display: grid;
     place-items: center;
-    min-height: 44px;
-    padding: 0 4px;
-    border: 1px solid var(--theme-line);
-    border-radius: 6px;
-    background: #fff;
+    min-height: 48px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--theme-bg-band);
     color: var(--theme-text-body);
     font: inherit;
-    font-size: 0.8rem;
+    font-size: 15px;
+    font-weight: 400;
     text-decoration: none;
     cursor: pointer;
   }
 }
 
-.transport {
+.how {
   display: grid;
-  gap: 18px;
+  gap: 12px;
   text-align: left;
 
   & > div {
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--theme-line);
-  }
-  & > div:last-child {
-    padding-bottom: 0;
-    border-bottom: 0;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: var(--theme-bg-band);
   }
   & dt {
     margin-bottom: 4px;
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--theme-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--theme-accent);
   }
   & dd {
-    font-size: 0.88rem;
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+  & small {
+    display: block;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--theme-text-muted);
   }
 }
