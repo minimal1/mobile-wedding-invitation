@@ -18,7 +18,8 @@ React 19 + Vite 8 + TypeScript 7 + FSD 로 다시 만든 정적 사이트입니�
   - `venue.routeMap`: 오시는 길 선 약도의 양쪽 역과 소요 시간 (비우면 약도 숨김)
   - `bgm`: `public/` 에 mp3 를 넣고 `'./bgm.mp3'` 처럼 입력 (비우면 버튼 숨김)
   - `kakaoAppKey`: 카카오 JavaScript 키 (비우면 카카오 버튼 숨김)
-- 카카오톡 미리보기 제목/설명: `index.html` 의 `<title>`, `og:*` / 이미지: `public/og.png`
+- 카카오톡 미리보기 제목/설명: `index.html` 의 `<title>`, `og:*` / 이미지: `public/og.png` (1200×630)
+  - `og:image`, `og:url` 은 배포 주소(https://minimal1.github.io/mobile-wedding-invitation/) 기준 전체 주소로 적어야 미리보기에 뜹니다
 - 사진: `photos-original/` 에 원본을 넣고 `npm run photos` (대표 사진은 파일 이름을 `main` 으로 시작)
 
 ## 명령어
