@@ -4,6 +4,7 @@
     'Noto Sans KR', 'Malgun Gothic', sans-serif;
   color-scheme: light;
   -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
 }
@@ -21,9 +22,15 @@ body {
   min-height: 100%;
 }
 
-/* 참고 레포처럼 PC 에서는 어두운 바깥 배경 위에 모바일 폭 카드 */
+/* PC 에서는 한 톤 진한 바깥 배경 위에 모바일 폭 화면 */
 body {
-  background: #333;
+  background: #e3e0d8;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #111110;
+  }
 }
 
 img {
@@ -36,6 +43,6 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid #2563eb;
+  outline: 3px solid var(--theme-accent, #a8722f);
   outline-offset: 2px;
 }

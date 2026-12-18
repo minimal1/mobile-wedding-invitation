@@ -1,13 +1,24 @@
 .section {
-  padding: 64px 20px;
+  padding: 112px 28px;
   text-align: center;
   background: var(--theme-bg-default);
 
-  &[data-tone='primary'] {
-    background: var(--theme-bg-primary);
+  &[data-tone='band'] {
+    background: var(--theme-bg-band);
   }
-  &[data-tone='secondary'] {
-    background: var(--theme-bg-secondary);
+  &[data-tone='deep'] {
+    background: var(--theme-bg-deep);
+    color: var(--theme-on-deep);
+
+    & .eyebrow {
+      color: var(--theme-accent-on-deep);
+    }
+    & .title {
+      color: var(--theme-on-deep);
+    }
+    & .sub {
+      color: var(--theme-on-deep-sub);
+    }
   }
 }
 
@@ -29,20 +40,27 @@
   }
 }
 
-.eng {
-  margin-bottom: 8px;
-  font-family: var(--font-eng);
-  font-size: 0.85rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--theme-text-secondary);
+/* 위계: 머리말 15 > 제목 40 > 보조 19 > 본문 16 > 캡션 13 */
+.eyebrow {
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--theme-accent);
 }
 
 .title {
-  margin-bottom: 32px;
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   color: var(--theme-text-heading);
+}
+
+.sub {
+  margin-top: 16px;
+  font-size: 19px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--theme-text-secondary);
 }

@@ -6,14 +6,15 @@
 }
 
 .btn {
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid var(--theme-line, #e5e5e5);
-  border-radius: 6px;
-  background: #fff;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--theme-bg-band, #f0f0f0);
   color: var(--theme-text-body, #1a1a1a);
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 15px;
+  font-weight: 400;
   cursor: pointer;
 
   &[data-kakao] {
@@ -32,6 +33,7 @@
     min-height: 60px;
     border: 2px solid var(--accent, #7c2d12);
     border-radius: 14px;
+    background: #fff;
     color: var(--accent, #7c2d12);
     font-size: 1em;
     font-weight: 800;

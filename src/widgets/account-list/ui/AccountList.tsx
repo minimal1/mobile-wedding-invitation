@@ -14,8 +14,8 @@ interface Props {
  */
 export function AccountList({ accounts, size = 'normal' }: Props) {
   const groups = [
-    { key: 'groom', title: '신랑측 계좌번호', list: accounts.groom },
-    { key: 'bride', title: '신부측 계좌번호', list: accounts.bride },
+    { key: 'groom', title: '신랑 측', list: accounts.groom },
+    { key: 'bride', title: '신부 측', list: accounts.bride },
   ];
 
   return (

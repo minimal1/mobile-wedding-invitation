@@ -3,7 +3,7 @@
  * photos-original/ 의 원본 → src/entities/photo/config/files/
  *   cover.webp : 파일 이름이 main 으로 시작하는 사진 (긴 변 1600px)
  *   full/      : 긴 변 1600px, WebP q80  (크게 보기용)
- *   thumb/     : 400×400 정사각 크롭, WebP q70 (갤러리 격자용)
+ *   thumb/     : 800×1000 (4:5) 크롭, WebP q75 (갤러리 사진 띠용)
  * 사용: npm run photos
  */
 import { mkdir, readdir, rm } from 'node:fs/promises';
@@ -39,7 +39,7 @@ for (const f of files) {
   i += 1;
   const name = String(i).padStart(3, '0');
   await fit(input).webp({ quality: 80 }).toFile(path.join(OUT, 'full', `${name}.webp`));
-  await input.clone().resize(400, 400, { fit: 'cover', position: 'attention' }).webp({ quality: 70 }).toFile(path.join(OUT, 'thumb', `${name}.webp`));
+  await input.clone().resize(800, 1000, { fit: 'cover', position: 'attention' }).webp({ quality: 75 }).toFile(path.join(OUT, 'thumb', `${name}.webp`));
   console.log(`✓ ${f} → ${name}.webp`);
 }
 console.log(`\n갤러리 ${i}장 완료`);

@@ -1,47 +1,75 @@
 .cover {
-  background: var(--theme-bg-default);
-  text-align: center;
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  max-height: 900px;
+  overflow: hidden;
+  background: var(--theme-bg-tone);
 }
 
 .photo {
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
+  position: absolute;
+  inset: 0;
+  object-position: 50% 30%;
 }
 
-.info {
-  padding: 28px 20px 36px;
-}
+.curve {
+  position: absolute;
+  left: 0;
+  top: 34%;
+  width: 100%;
+  height: auto;
 
-.eng {
-  font-family: var(--font-eng);
-  font-size: 0.9rem;
-  font-style: italic;
-  letter-spacing: 0.12em;
-  color: var(--theme-text-secondary);
-}
-
-.names {
-  margin-top: 10px;
-  font-family: var(--font-heading);
-  font-size: 1.55rem;
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  color: var(--theme-text-heading);
-
-  & span {
-    margin-inline: 10px;
-    font-size: 0.9rem;
-    vertical-align: 0.15em;
+  & path {
+    fill: none;
+    stroke: #f6f4ef;
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0.85;
   }
 }
 
-.when {
-  display: inline-block;
-  min-width: 220px;
-  margin-top: 16px;
-  padding-top: 18px;
-  border-top: 1px solid var(--theme-line);
-  font-size: 0.92rem;
-  line-height: 1.9;
-  color: var(--theme-text-secondary);
+@media (prefers-reduced-motion: no-preference) {
+  .curve path {
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: draw 2.4s ease-out 0.3s forwards;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 사진 위 글씨는 밝게, 아래로 갈수록 어두워지는 그늘 위에 */
+.text {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 140px 28px 64px;
+  background: linear-gradient(transparent, rgb(30 28 25 / 0.62));
+  color: #f6f4ef;
+  text-align: left;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #e4e0d6;
+}
+
+.title {
+  font-size: 46px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.sub {
+  margin-top: 12px;
+  font-size: 19px;
+  font-weight: 400;
+  color: #e4e0d6;
 }

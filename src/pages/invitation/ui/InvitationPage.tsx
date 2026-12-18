@@ -10,12 +10,12 @@ import { Gallery } from './Gallery';
 import { Greeting } from './Greeting';
 import styles from './InvitationPage.module.css';
 import { Location } from './Location';
-import { WeddingCalendar } from './WeddingCalendar';
+import { WeddingDate } from './WeddingDate';
 
 /**
- * 친구용 청첩장. mobile-wedding-card-skill 의 섹션 순서를 따릅니다.
- * 메인 → 인사말 → 달력/D-Day → 갤러리 → 오시는 길 → 계좌 → 공유
- * (RSVP·방명록은 백엔드가 필요해 제외)
+ * 친구용 청첩장. 장식은 줄이고 여백을 넉넉히 둔 구성입니다.
+ * 표지 → 인사말·혼주 → 예식 일시·남은 날 → 갤러리 → 오시는 길 → 계좌 → 공유
+ * (RSVP·방명록은 넣지 않음)
  */
 export function InvitationPage() {
   const { theme, groom, bride, dateTime, accounts, bgm, kakaoAppKey, petals } = weddingConfig;
@@ -28,37 +28,40 @@ export function InvitationPage() {
 
       <Cover />
       <Greeting />
-      <WeddingCalendar />
+      <WeddingDate />
       <Gallery />
       <Location />
 
-      <Section eng="Account" title="마음 전하실 곳" tone="secondary">
-        <p className={styles.note}>
-          참석이 어려우신 분들을 위해 기재했습니다.
-          <br />
-          너그러운 마음으로 양해 부탁드립니다.
-        </p>
-        <AccountList accounts={accounts} />
+      <Section
+        eyebrow="마음 전하실 곳"
+        title={['축하의 마음을', '전해 주세요.']}
+        sub={['참석이 어려우신 분들을 위해', '계좌를 함께 안내드려요.']}
+        tone="band"
+      >
+        <div className={styles.block}>
+          <AccountList accounts={accounts} />
+        </div>
       </Section>
 
-      <Section eng="Share" title="청첩장 공유하기">
-        <ShareButtons
-          path={ROUTES.friends}
-          title={`${names} 결혼합니다`}
-          text={formatWeddingDate(dateTime)}
-          kakaoAppKey={kakaoAppKey}
-        />
+      <Section eyebrow="공유하기" title="청첩장 공유하기" sub="소식을 함께 나눠 주세요.">
+        <div className={styles.block}>
+          <ShareButtons
+            path={ROUTES.friends}
+            title={`${names} 결혼합니다`}
+            text={formatWeddingDate(dateTime)}
+            kakaoAppKey={kakaoAppKey}
+          />
+        </div>
       </Section>
 
       <footer className={styles.footer}>
+        <p className={styles.footerNames}>
+          {groom.firstName} 그리고 {bride.firstName}
+        </p>
+        <p className={styles.footerDate}>{formatWeddingDate(dateTime).replace(/ \S+요일$/, '')}</p>
         <Link to={ROUTES.elder} className={styles.elderLink}>
           큰 글씨로 보기
         </Link>
-        <p>
-          {names}
-          <br />
-          Thank you for celebrating with us
-        </p>
       </footer>
     </main>
   );

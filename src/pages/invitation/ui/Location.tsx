@@ -1,25 +1,54 @@
-import { mapEmbedUrl, mapLinks, weddingConfig } from '@/entities/wedding';
+import { mapLinks, weddingConfig, type Venue } from '@/entities/wedding';
 import { copyText } from '@/shared/lib';
 import { Section } from '@/shared/ui';
 import styles from './Location.module.css';
 
-/** 5. 오시는 길: 지도 + 지도앱 버튼 + 교통편 */
+/** 역 ─ 예식장 ─ 역 을 굵은 선 하나로 그린 약도 */
+function RouteMap({ route }: { route: NonNullable<Venue['routeMap']> }) {
+  const { left, right } = route;
+  return (
+    <svg
+      className={styles.map}
+      viewBox="0 0 358 80"
+      role="img"
+      aria-label={`${left.name}에서 ${left.note}, ${right.name}에서 ${right.note}`}
+    >
+      <line x1="20" y1="40" x2="338" y2="40" />
+      <circle cx="20" cy="40" r="7" className={styles.stop} />
+      <circle cx="179" cy="40" r="10" className={styles.here} />
+      <circle cx="338" cy="40" r="7" className={styles.stop} />
+      <text x="99" y="26">
+        {left.note}
+      </text>
+      <text x="258" y="26">
+        {right.note}
+      </text>
+      <text x="20" y="68">
+        {left.name}
+      </text>
+      <text x="179" y="70" className={styles.hereLabel}>
+        예식장
+      </text>
+      <text x="338" y="68">
+        {right.name}
+      </text>
+    </svg>
+  );
+}
+
+/** 5. 오시는 길: 선 약도 + 지도 앱 버튼 + 교통편 카드 */
 export function Location() {
   const { venue, transport } = weddingConfig;
+  const [place, ...rest] = venue.name.split(' ');
+  const title = rest.length ? [place, `${rest.join(' ')}.`] : [`${place}.`];
+
   return (
-    <Section eng="Location" title="오시는 길" tone="primary">
-      <h3 className={styles.name}>
-        {venue.name}
-        <small>{venue.hall}</small>
-      </h3>
-      <p className={styles.address}>
-        {venue.address}
-        <a href={`tel:${venue.tel}`}>Tel. {venue.tel}</a>
+    <Section eyebrow="오시는 길" title={title} sub={venue.address}>
+      <p className={styles.tel}>
+        <a href={`tel:${venue.tel}`}>예식장 {venue.tel}</a>
       </p>
 
-      <div className={styles.map}>
-        <iframe title={`${venue.name} 지도`} src={mapEmbedUrl(venue)} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-      </div>
+      {venue.routeMap && <RouteMap route={venue.routeMap} />}
 
       <div className={styles.buttons}>
         <button type="button" onClick={() => copyText(venue.address, '주소가 복사되었습니다')}>
@@ -32,15 +61,21 @@ export function Location() {
         ))}
       </div>
 
-      <dl className={styles.transport}>
-        {transport.map((t) => (
-          <div key={t.title}>
-            <dt>{t.title}</dt>
-            {t.lines.map((l) => (
-              <dd key={l}>{l}</dd>
-            ))}
-          </div>
-        ))}
+      <dl className={styles.how}>
+        {transport.map((t) => {
+          const [first, ...more] = t.lines;
+          return (
+            <div key={t.title}>
+              <dt>{t.title}</dt>
+              <dd>
+                {first}
+                {more.map((l) => (
+                  <small key={l}>{l}</small>
+                ))}
+              </dd>
+            </div>
+          );
+        })}
       </dl>
     </Section>
   );

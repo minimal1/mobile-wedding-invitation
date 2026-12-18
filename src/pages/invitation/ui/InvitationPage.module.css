@@ -1,19 +1,25 @@
-/* 테마: 참고 레포의 3가지 (variables.css) */
+/*
+ * 색 테마. 위계는 Section 이, 색은 여기서 정합니다.
+ * warm(기본): 따뜻한 오프화이트 바탕, 짙은 회색 글씨, 채도 낮은 황토빛 주황 포인트
+ */
 .page {
-  --font-heading: 'Gowun Batang', 'Noto Serif KR', serif;
-  --font-body: 'Gowun Batang', 'Noto Serif KR', serif;
-  --font-eng: 'Cormorant Garamond', 'Gowun Batang', serif;
-
-  --theme-text-body: #1a1a1a;
-  --theme-text-heading: #1a1a1a;
-  --theme-text-secondary: #ad868b;
-  --theme-text-muted: #9a9a9a;
-  --theme-accent: #d099a1;
-  --theme-sunday: #d099a1;
-  --theme-bg-default: #ffffff;
-  --theme-bg-primary: #f9f9f9;
-  --theme-bg-secondary: #f8f5f3;
-  --theme-line: #e8e2e0;
+  --theme-bg-default: #f6f4ef;
+  --theme-bg-band: #ece9e2;
+  --theme-bg-deep: #34322e;
+  --theme-bg-tone: #dedad1;
+  --theme-text-body: #2b2a27;
+  --theme-text-heading: #2b2a27;
+  --theme-text-secondary: #6d6a63;
+  --theme-text-muted: #a19c92;
+  --theme-accent: #a8722f;
+  --theme-line: #d9d5cc;
+  --theme-button: #dcd8cf;
+  --theme-on-deep: #f1eee7;
+  --theme-on-deep-sub: #bdb8ad;
+  --theme-accent-on-deep: #e3bd85;
+  /* 예전 이름 (계좌·공유·사진 자리가 씁니다) */
+  --theme-bg-primary: var(--theme-bg-band);
+  --theme-bg-secondary: var(--theme-bg-band);
 
   position: relative;
   max-width: var(--layout-max-width);
@@ -22,55 +28,83 @@
   overflow-x: clip;
   background: var(--theme-bg-default);
   color: var(--theme-text-body);
-  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 300;
   line-height: 1.6;
   word-break: keep-all;
-  box-shadow: 0 0 24px rgb(0 0 0 / 0.2);
+}
+
+@media (prefers-color-scheme: dark) {
+  .page[data-theme='warm'] {
+    --theme-bg-default: #1b1a18;
+    --theme-bg-band: #24231f;
+    --theme-bg-deep: #2e2c28;
+    --theme-bg-tone: #2f2d29;
+    --theme-text-body: #ebe8e1;
+    --theme-text-heading: #ebe8e1;
+    --theme-text-secondary: #a9a59c;
+    --theme-text-muted: #76726a;
+    --theme-accent: #e0b070;
+    --theme-line: #3a3833;
+    --theme-button: #34322d;
+    color-scheme: dark;
+  }
+}
+
+/* 참고 레포의 색 3가지 (구성은 같고 색만 바뀝니다) */
+.page[data-theme='rose'] {
+  --theme-text-secondary: #8b7377;
+  --theme-accent: #c07f89;
+  --theme-accent-on-deep: #e8b9c0;
 }
 
 .page[data-theme='classic'] {
   --theme-text-heading: #1d3557;
-  --theme-text-secondary: #a8873f;
-  --theme-accent: #c5a059;
-  --theme-sunday: #c0392b;
-  --theme-bg-primary: #f7f8fa;
-  --theme-bg-secondary: #f3f5f7;
-  --theme-line: #e3e6ea;
+  --theme-accent: #a8873f;
+  --theme-bg-deep: #1d3557;
 }
 
 .page[data-theme='modern'] {
-  --font-heading: 'Noto Serif KR', serif;
-  --theme-text-secondary: #555;
-  --theme-accent: #333;
-  --theme-sunday: #888;
-  --theme-bg-primary: #fafafa;
-  --theme-bg-secondary: #f0f0f0;
-  --theme-line: #e5e5e5;
+  --theme-bg-default: #fafafa;
+  --theme-bg-band: #f0f0f0;
+  --theme-bg-deep: #2a2a2a;
+  --theme-text-secondary: #666;
+  --theme-accent: #555;
+  --theme-accent-on-deep: #ccc;
 }
 
-.note {
-  margin: -16px 0 28px;
-  font-size: 0.88rem;
-  color: var(--theme-text-muted);
+/* 제목 아래 내용과의 간격 */
+.block {
+  margin-top: 48px;
 }
 
 .footer {
-  padding: 40px 20px calc(48px + env(safe-area-inset-bottom));
-  background: var(--theme-bg-secondary);
+  padding: 80px 28px calc(96px + env(safe-area-inset-bottom));
   text-align: center;
-  font-size: 0.8rem;
-  line-height: 1.8;
+}
+
+.footerNames {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.footerDate {
+  margin-top: 6px;
+  font-size: 15px;
   color: var(--theme-text-muted);
 }
 
 .elderLink {
-  display: inline-block;
-  margin-bottom: 20px;
-  padding: 10px 20px;
-  border: 1px solid var(--theme-line);
+  display: inline-grid;
+  place-items: center;
+  min-height: 44px;
+  margin-top: 32px;
+  padding: 0 22px;
   border-radius: 999px;
-  background: #fff;
+  background: var(--theme-bg-band);
   color: var(--theme-text-body);
-  font-size: 0.9rem;
+  font-size: 15px;
+  font-weight: 400;
   text-decoration: none;
 }

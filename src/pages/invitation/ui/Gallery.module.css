@@ -1,38 +1,68 @@
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  margin-inline: -16px;
+/* 사진 띠는 화면 끝까지 닿도록 좌우 여백을 띠 안쪽으로 옮깁니다 (Section 기본 여백보다 우선) */
+.section[data-tone] {
+  padding-inline: 0;
+
+  & > p,
+  & > h2 {
+    padding-inline: 28px;
+  }
+}
+
+.strip {
+  display: flex;
+  gap: 12px;
+  margin-top: 48px;
+  padding: 0 28px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 28px;
+  scrollbar-width: none;
   list-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & > li {
+    flex: 0 0 82%;
+    scroll-snap-align: center;
+  }
 }
 
 .item {
   display: block;
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   border: 0;
+  border-radius: 18px;
   padding: 0;
-  background: var(--theme-bg-primary);
+  background: var(--theme-bg-tone);
   cursor: zoom-in;
+}
 
-  & > * {
-    transition: scale 0.3s ease;
-  }
-  &:hover > * {
-    scale: 1.05;
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+
+  & button {
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--theme-button);
+    color: var(--theme-text-body);
+    font: inherit;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
   }
 }
 
-.more {
-  margin-top: 24px;
-  min-height: 44px;
-  padding: 0 28px;
-  border: 1px solid var(--theme-line);
-  border-radius: 6px;
-  background: var(--theme-bg-primary);
-  color: var(--theme-text-body);
-  font: inherit;
-  font-size: 0.9rem;
-  cursor: pointer;
+.strip:focus-visible,
+.nav button:focus-visible,
+.item:focus-visible {
+  outline: 3px solid var(--theme-accent);
+  outline-offset: 3px;
 }
