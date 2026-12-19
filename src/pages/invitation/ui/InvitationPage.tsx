@@ -1,4 +1,3 @@
-import { Link } from 'react-router';
 import { formatWeddingDate, fullName, weddingConfig } from '@/entities/wedding';
 import { ShareButtons } from '@/features/share-invitation';
 import { ROUTES } from '@/shared/config';
@@ -59,9 +58,6 @@ export function InvitationPage() {
           {groom.firstName} 그리고 {bride.firstName}
         </p>
         <p className={styles.footerDate}>{formatWeddingDate(dateTime).replace(/ \S+요일$/, '')}</p>
-        <Link to={ROUTES.elder} className={styles.elderLink}>
-          큰 글씨로 보기
-        </Link>
       </footer>
     </main>
   );

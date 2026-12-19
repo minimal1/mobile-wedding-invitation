@@ -1,4 +1,4 @@
-# 모바일 청첩장 (친구용 + 어르신용)
+# 모바일 청첩장
 
 [mobile-wedding-card-skill](https://github.com/unoShin/mobile-wedding-card-skill) 의 섹션 구성을
 React 19 + Vite 8 + TypeScript 7 + FSD 로 다시 만든 정적 사이트입니다. 백엔드 없이 GitHub Pages 로 배포합니다.
@@ -7,7 +7,6 @@ React 19 + Vite 8 + TypeScript 7 + FSD 로 다시 만든 정적 사이트입니�
 | 주소 | 내용 |
 | --- | --- |
 | `#/` | 친구용: 표지 사진 → 인사말/혼주 → 예식 일시·남은 날 → 갤러리(옆으로 넘기기, 크게 보기) → 오시는 길(선 약도·지도 앱) → 계좌 → 공유, 배경음악·꽃잎(선택) |
-| `#/elder` | 어르신용: 큰 글씨(3단계 조절), 날짜·장소·이름·오시는 길을 큰 카드로, 큰 버튼 (길찾기/전화/계좌 복사) |
 
 참고 레포의 RSVP·방명록은 백엔드가 필요해서 넣지 않았습니다.
 
@@ -39,7 +38,7 @@ npm run build
 ```
 src/
   app/        라우터(해시), 전역 스타일
-  pages/      invitation(친구용, 섹션 컴포넌트 포함), elder(어르신용)
+  pages/      invitation(청첩장, 섹션 컴포넌트 포함)
   widgets/    account-list (두 페이지 공용 계좌 아코디언)
   features/   share-invitation (공유하기/링크 복사/카카오톡)
   entities/   wedding (정보·날짜 포맷), photo (사진 목록·이미지)

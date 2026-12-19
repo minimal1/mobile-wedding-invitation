@@ -9,11 +9,9 @@ interface Props {
   text: string;
   /** 비우면 카카오톡 버튼을 숨깁니다 */
   kakaoAppKey?: string;
-  /** 어르신용은 크게 */
-  size?: 'normal' | 'large';
 }
 
-export function ShareButtons({ path, title, text, kakaoAppKey, size = 'normal' }: Props) {
+export function ShareButtons({ path, title, text, kakaoAppKey }: Props) {
   const url = () => buildShareUrl(path);
 
   const share = async () => {
@@ -30,7 +28,7 @@ export function ShareButtons({ path, title, text, kakaoAppKey, size = 'normal' }
   };
 
   return (
-    <div className={styles.row} data-size={size}>
+    <div className={styles.row}>
       {kakaoAppKey && (
         <button type="button" className={styles.btn} data-kakao onClick={kakao}>
           카카오톡 공유

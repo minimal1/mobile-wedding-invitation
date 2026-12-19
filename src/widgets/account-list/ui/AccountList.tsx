@@ -4,22 +4,20 @@ import styles from './AccountList.module.css';
 
 interface Props {
   accounts: { groom: Account[]; bride: Account[] };
-  /** 어르신용은 크게 */
-  size?: 'normal' | 'large';
 }
 
 /**
  * 신랑측/신부측 계좌 아코디언 (참고 레포의 accordion).
  * <details name> 으로 하나만 열리고, 높이 애니메이션은 CSS(interpolate-size)로 처리합니다.
  */
-export function AccountList({ accounts, size = 'normal' }: Props) {
+export function AccountList({ accounts }: Props) {
   const groups = [
     { key: 'groom', title: '신랑 측', list: accounts.groom },
     { key: 'bride', title: '신부 측', list: accounts.bride },
   ];
 
   return (
-    <div className={styles.list} data-size={size}>
+    <div className={styles.list}>
       {groups.map((g) => (
         <details key={g.key} name="accounts" className={styles.group}>
           <summary className={styles.summary}>
