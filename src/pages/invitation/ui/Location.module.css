@@ -8,42 +8,9 @@
   }
 }
 
-/* 선은 얇지 않게 (3px) */
+/* 선 약도 위아래 여백 */
 .map {
-  display: block;
-  width: 100%;
-  height: auto;
   margin: 56px 0 40px;
-  overflow: visible;
-  color: var(--theme-text-body);
-
-  & line {
-    stroke: currentColor;
-    stroke-width: 3;
-    stroke-linecap: round;
-  }
-  & text {
-    font-size: 12px;
-    font-weight: 400;
-    text-anchor: middle;
-    fill: var(--theme-text-secondary);
-  }
-}
-
-.stop {
-  fill: var(--theme-bg-default);
-  stroke: currentColor;
-  stroke-width: 3;
-}
-
-.here {
-  fill: var(--theme-accent);
-}
-
-.map .hereLabel {
-  font-size: 13px;
-  font-weight: 600;
-  fill: var(--theme-text-body);
 }
 
 .buttons {

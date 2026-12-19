@@ -33,9 +33,10 @@ describe('모든 페이지가 빈 화면 없이 그려진다', () => {
 
   it('어르신용: 핵심 정보 4가지 (일자, 장소, 이름, 오시는 길)', async () => {
     await renderAt('#/elder');
-    expect(screen.getByRole('heading', { name: '날짜와 시간' })).toBeTruthy();
+    expect(screen.getByText('날짜와 시간')).toBeTruthy();
     expect(screen.getByText(venue.address)).toBeTruthy();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(fullName(bride));
-    expect(screen.getByRole('heading', { name: '오시는 길' })).toBeTruthy();
+    expect(screen.getByText('오시는 길')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: '이렇게 오세요' })).toBeTruthy();
   });
 });

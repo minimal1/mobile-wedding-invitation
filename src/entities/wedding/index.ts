@@ -10,3 +10,4 @@ export {
   msUntil,
 } from './lib/format';
 export { fullName, parentName, mapLinks, mapEmbedUrl } from './lib/names';
+export { RouteMap } from './ui/RouteMap';

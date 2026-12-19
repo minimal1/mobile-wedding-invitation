@@ -64,3 +64,23 @@
   letter-spacing: -0.01em;
   color: var(--theme-text-secondary);
 }
+
+/* 큰 글씨 화면: 페이지 글씨 크기(em)를 따라 커지고, 글씨 크기 버튼에도 반응합니다 */
+.section[data-size='large'] {
+  padding: 2.6em 1em;
+
+  & .eyebrow {
+    margin-bottom: 0.3em;
+    font-size: 0.85em;
+  }
+  & .title {
+    font-size: 1.65em;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  & .sub {
+    margin-top: 0.5em;
+    font-size: 1em;
+    letter-spacing: 0;
+  }
+}
