@@ -15,7 +15,7 @@ export function Gallery() {
   };
 
   return (
-    <Section eyebrow="갤러리" title="우리의 시간." tone="band" className={styles.section}>
+    <Section eyebrow="갤러리" title="우리의 시간" tone="band" className={styles.section}>
       <ul
         ref={stripRef}
         className={styles.strip}

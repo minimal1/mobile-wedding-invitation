@@ -34,7 +34,7 @@ export function InvitationPage() {
 
       <Section
         eyebrow="마음 전하실 곳"
-        title={['축하의 마음을', '전해 주세요.']}
+        title={['축하의 마음을', '전해 주세요']}
         sub={['참석이 어려우신 분들을 위해', '계좌를 함께 안내드려요.']}
         tone="band"
       >
