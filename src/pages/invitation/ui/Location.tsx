@@ -40,7 +40,7 @@ function RouteMap({ route }: { route: NonNullable<Venue['routeMap']> }) {
 export function Location() {
   const { venue, transport } = weddingConfig;
   const [place, ...rest] = venue.name.split(' ');
-  const title = rest.length ? [place, `${rest.join(' ')}.`] : [`${place}.`];
+  const title = rest.length ? [place, rest.join(' ')] : [place];
 
   return (
     <Section eyebrow="오시는 길" title={title} sub={venue.address}>

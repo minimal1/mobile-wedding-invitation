@@ -4,7 +4,7 @@ import styles from './Section.module.css';
 interface Props {
   /** 작은 머리말 (예: 오시는 길) */
   eyebrow?: string;
-  /** 큰 제목. 줄바꿈은 배열로 (예: ['세종대왕기념관', '궁중의례원.']) */
+  /** 큰 제목. 줄바꿈은 배열로 (예: ['세종대왕기념관', '궁중의례원']) */
   title?: string | string[];
   /** 제목 아래 회색 보조 문구. 줄바꿈은 배열로 */
   sub?: string | string[];

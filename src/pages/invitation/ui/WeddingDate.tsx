@@ -13,7 +13,7 @@ export function WeddingDate() {
   return (
     <Section
       eyebrow="예식 일시"
-      title={[formatShortDate(dateTime), `${formatWeddingTime(dateTime)}.`]}
+      title={[formatShortDate(dateTime), formatWeddingTime(dateTime)]}
       sub={`${year}년, ${venue.name}`}
       tone="deep"
     >
