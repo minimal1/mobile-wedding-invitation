@@ -105,38 +105,36 @@
   gap: 14px;
 
   & .group {
-    border: 2px solid var(--line, #d6c7b0);
-    border-radius: 14px;
+    border-radius: 16px;
   }
   & .summary {
     min-height: 64px;
     font-size: 1em;
-    font-weight: 800;
+    font-weight: 600;
   }
   & .items {
     padding: 0 18px;
   }
   & .item {
-    border-top-color: var(--line, #d6c7b0);
+    border-top-color: var(--line, #d9d5cc);
     flex-direction: column;
     align-items: stretch;
     padding: 16px 0;
   }
   & .who {
     font-size: 0.85em;
-    color: var(--sub, #44403c);
+    color: var(--sub, #55524c);
   }
   & .num {
     font-size: 1.05em;
-    font-weight: 700;
+    font-weight: 600;
   }
   & .copy {
     min-height: 52px;
-    border: 2px solid var(--accent, #7c2d12);
-    border-radius: 12px;
-    background: #fff;
-    color: var(--accent, #7c2d12);
+    border-radius: 14px;
+    background: var(--band, #ece9e2);
+    color: var(--ink, #2b2a27);
     font-size: 0.95em;
-    font-weight: 800;
+    font-weight: 600;
   }
 }

@@ -31,15 +31,14 @@
 
   & .btn {
     min-height: 60px;
-    border: 2px solid var(--accent, #7c2d12);
-    border-radius: 14px;
-    background: #fff;
-    color: var(--accent, #7c2d12);
+    border-radius: 16px;
+    background: var(--band, #ece9e2);
+    color: var(--ink, #2b2a27);
     font-size: 1em;
-    font-weight: 800;
+    font-weight: 600;
 
     &[data-kakao] {
-      border-color: #fee500;
+      background: #fee500;
       color: #191919;
     }
   }
