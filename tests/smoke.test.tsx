@@ -5,7 +5,7 @@
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { App } from '@/app/App';
-import { fullName, weddingConfig } from '@/entities/wedding';
+import { weddingConfig } from '@/entities/wedding';
 
 async function renderAt(hash: string) {
   window.location.hash = hash;
@@ -16,7 +16,7 @@ async function renderAt(hash: string) {
 
 afterEach(cleanup);
 
-const { groom, bride, venue } = weddingConfig;
+const { groom } = weddingConfig;
 
 describe('모든 페이지가 빈 화면 없이 그려진다', () => {
   it('친구용: 표지 → 인사말 → 일시 → 갤러리 → 오시는 길 → 계좌 → 공유', async () => {
@@ -31,11 +31,8 @@ describe('모든 페이지가 빈 화면 없이 그려진다', () => {
     expect(screen.getByText('신랑 측')).toBeTruthy();
   });
 
-  it('어르신용: 핵심 정보 4가지 (일자, 장소, 이름, 오시는 길)', async () => {
+  it('예전 큰 글씨 주소(#/elder)로 들어와도 청첩장이 보인다', async () => {
     await renderAt('#/elder');
-    expect(screen.getByRole('heading', { name: '날짜와 시간' })).toBeTruthy();
-    expect(screen.getByText(venue.address)).toBeTruthy();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(fullName(bride));
-    expect(screen.getByRole('heading', { name: '오시는 길' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(groom.firstName);
   });
 });

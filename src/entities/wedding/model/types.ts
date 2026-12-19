@@ -64,8 +64,6 @@ export interface WeddingConfig {
   greetingSub: string[];
   /** 친구용 인사말 본문 */
   greeting: string[];
-  /** 어르신용 인사말 (짧고 정중하게) */
-  elderGreeting: string[];
   accounts: { groom: Account[]; bride: Account[] };
   /** 배경음악 파일 경로 (public/ 기준). 비우면 버튼이 숨겨집니다 */
   bgm: string;

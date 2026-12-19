@@ -3,7 +3,7 @@ import type { WeddingConfig } from '../model/types';
 /**
  * ✏️ 청첩장 정보는 이 파일만 고치면 됩니다. (이름·날짜·장소·교통은 채움, 전화·계좌·인사말 등은 아직 플레이스홀더)
  * 참고 레포(mobile-wedding-card-skill)의 data/config.json 과 같은 역할이며,
- * 친구용(#/)과 어르신용(#/elder)이 이 데이터를 함께 씁니다.
+ * 청첩장 화면(#/)이 이 데이터를 씁니다.
  */
 export const weddingConfig: WeddingConfig = {
   theme: 'warm',
@@ -55,7 +55,6 @@ export const weddingConfig: WeddingConfig = {
     '오셔서 따뜻하게 축복해 주시면',
     '더없는 기쁨이겠습니다.',
   ],
-  elderGreeting: ['귀한 걸음 하시어', '저희 두 사람의 새 출발을', '축복해 주시면 감사하겠습니다.'],
 
   accounts: {
     groom: [
