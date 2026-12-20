@@ -2,14 +2,10 @@ import type { ReactNode } from 'react';
 import styles from './Section.module.css';
 
 interface Props {
-  /** 작은 머리말 (예: 오시는 길) */
-  eyebrow?: string;
-  /** 큰 제목. 줄바꿈은 배열로 (예: ['세종대왕기념관', '궁중의례원']) */
+  /** 제목. 줄바꿈은 배열로 (예: ['축하의 마음을', '전해 주세요']) */
   title?: string | string[];
-  /** 제목 아래 회색 보조 문구. 줄바꿈은 배열로 */
+  /** 제목 아래 보조 문구. 줄바꿈은 배열로 */
   sub?: string | string[];
-  /** 배경 톤: 기본(오프화이트) / band(한 톤 진한 띠) / deep(짙은 띠) */
-  tone?: 'default' | 'band' | 'deep';
   className?: string;
   children?: ReactNode;
 }
@@ -26,13 +22,12 @@ export function Lines({ lines }: { lines: string | string[] }) {
 }
 
 /**
- * 구역 하나. 애플 홈페이지처럼 머리말 > 제목 > 보조 문구 > 본문 순서로 위계를 둡니다.
- * 스크롤하면 살짝 떠오릅니다.
+ * 구역 하나. 흰 바탕 한 장 위에서 가운데 정렬로 이어지고, 구역마다 바탕색을 바꾸지 않습니다
+ * (띠가 번갈아 나오면 슬라이드를 넘기는 느낌이 나서). 제목 > 보조 문구 > 본문 순서의 위계만 둡니다.
  */
-export function Section({ eyebrow, title, sub, tone = 'default', className, children }: Props) {
+export function Section({ title, sub, className, children }: Props) {
   return (
-    <section className={[styles.section, className].filter(Boolean).join(' ')} data-tone={tone}>
-      {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
+    <section className={[styles.section, className].filter(Boolean).join(' ')}>
       {title && (
         <h2 className={styles.title}>
           <Lines lines={title} />

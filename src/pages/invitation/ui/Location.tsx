@@ -36,20 +36,20 @@ function RouteMap({ route }: { route: NonNullable<Venue['routeMap']> }) {
   );
 }
 
-/** 5. 오시는 길: 선 약도 + 지도 앱 버튼 + 교통편 카드 */
+/** 5. 오시는 길: 예식장 이름·주소 + 선 약도 + 지도 앱 버튼 + 교통편 목록 */
 export function Location() {
   const { venue, transport } = weddingConfig;
-  const [place, ...rest] = venue.name.split(' ');
-  const title = rest.length ? [place, rest.join(' ')] : [place];
 
   return (
-    <Section eyebrow="오시는 길" title={title} sub={venue.address}>
-      <p className={styles.tel}>
-        <a href={`tel:${venue.tel}`}>
+    <Section title="오시는 길">
+      <div className={styles.venue}>
+        <p className={styles.venueName}>{venue.name}</p>
+        <p className={styles.address}>{venue.address}</p>
+        <a className={styles.tel} href={`tel:${venue.tel}`}>
           <Icon name="phone" size={16} />
           예식장 {venue.tel}
         </a>
-      </p>
+      </div>
 
       {venue.routeMap && <RouteMap route={venue.routeMap} />}
 

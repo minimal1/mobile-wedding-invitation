@@ -1,6 +1,7 @@
-/* 번호 원을 3px 세로선으로 이은 순서 목록 */
+/* 번호 원을 3px 세로선으로 이은 순서 목록 (목록만 왼쪽 정렬) */
 .steps {
-  margin-top: 48px;
+  max-width: 340px;
+  margin: 36px auto 0;
   list-style: none;
   text-align: left;
 
@@ -23,7 +24,7 @@
     bottom: 0;
     width: 3px;
     border-radius: 2px;
-    background: var(--theme-line);
+    background: var(--theme-bg-blossom);
   }
 }
 
@@ -33,17 +34,17 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--theme-bg-band);
+  background: var(--theme-bg-blossom);
   color: var(--theme-accent);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 
 .title {
   padding-top: 5px;
   font-size: 17px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .desc {

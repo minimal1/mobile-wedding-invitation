@@ -1,45 +1,50 @@
-.cover {
-  position: relative;
-  height: 100svh;
-  min-height: 620px;
-  max-height: 900px;
+/* 사진은 화면 폭 그대로 3:4, 글씨를 올리지 않아 밝게 보입니다 */
+.photoWrap {
+  aspect-ratio: 3 / 4;
+  max-height: 78svh;
   overflow: hidden;
   background: var(--theme-bg-tone);
 }
 
 .photo {
-  position: absolute;
-  inset: 0;
   object-position: 50% 30%;
 }
 
-/* 사진 위 글씨는 밝게, 아래로 갈수록 어두워지는 그늘 위에 */
 .text {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 140px 28px 64px;
-  background: linear-gradient(transparent, rgb(30 28 25 / 0.62));
-  color: #f6f4ef;
-  text-align: left;
-}
-
-.eyebrow {
-  margin-bottom: 8px;
-  font-size: 15px;
-  font-weight: 500;
-  color: #e4e0d6;
+  padding: 40px 24px 24px;
+  text-align: center;
 }
 
 .title {
-  font-size: 46px;
-  line-height: 1.1;
-  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 650;
   letter-spacing: -0.03em;
+  color: var(--theme-text-heading);
 }
 
-.sub {
-  margin-top: 12px;
-  font-size: 19px;
+.when {
+  margin-top: 18px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.where {
+  margin-top: 2px;
+  font-size: 17px;
   font-weight: 400;
-  color: #e4e0d6;
+  color: var(--theme-text-secondary);
+}
+
+/* 처음 열 때 한 번만 사진이 밝아집니다 */
+@media (prefers-reduced-motion: no-preference) {
+  .photo {
+    animation: photo-in 0.8s ease-out both;
+  }
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+  }
 }

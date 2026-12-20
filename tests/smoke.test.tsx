@@ -23,13 +23,15 @@ describe('모든 페이지가 빈 화면 없이 그려진다', () => {
     await renderAt('#/');
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(groom.firstName);
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent ?? '');
-    for (const title of [weddingConfig.greetingTitle.join(''), '오후 3시', '우리의 시간', '궁중의례원', '혼례 순서', '전해 주세요', '청첩장 공유하기']) {
+    for (const title of [weddingConfig.greetingTitle.join(''), '4월 24일', '우리의 시간', '오시는 길', '혼례 순서', '전해 주세요', '청첩장 공유하기']) {
       expect(headings.some((h) => h.includes(title))).toBe(true);
     }
     expect(screen.getAllByRole('button', { name: /크게 보기/ }).length).toBeGreaterThan(0);
     expect(screen.getByRole('img', { name: /도보/ })).toBeTruthy();
     expect(screen.getByText('신랑 측')).toBeTruthy();
+    expect(screen.getAllByText(weddingConfig.venue.name).length).toBeGreaterThan(0);
     expect(screen.getByText(weddingConfig.ceremony[2].title)).toBeTruthy();
+    expect(screen.getByLabelText(/결혼식/)).toBeTruthy();
   });
 
   it('예전 큰 글씨 주소(#/elder)로 들어와도 청첩장이 보인다', async () => {

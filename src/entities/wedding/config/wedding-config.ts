@@ -6,7 +6,7 @@ import type { WeddingConfig } from '../model/types';
  * 청첩장 화면(#/)이 이 데이터를 씁니다.
  */
 export const weddingConfig: WeddingConfig = {
-  theme: 'warm',
+  theme: 'spring',
 
   groom: {
     lastName: '전',
@@ -56,7 +56,7 @@ export const weddingConfig: WeddingConfig = {
       lines: [{ text: '세종대왕기념관 정류장 하차' }, { text: '간선 201, 273' }, { text: '지선 1226' }],
     },
     {
-      title: '자가용 · 주차',
+      title: '자가용',
       lines: [{ text: "내비게이션에 '세종대왕기념관' 검색" }],
       notes: ['기념관 주차장 무료 (약 250대)'],
     },

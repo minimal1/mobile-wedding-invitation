@@ -7,8 +7,8 @@
 
 .group {
   overflow: hidden;
-  border-radius: 16px;
-  background: var(--theme-bg-default, #fff);
+  border-radius: 14px;
+  background: var(--theme-bg-band, #f0f0f0);
 
   &::details-content {
     block-size: 0;
@@ -22,16 +22,31 @@
   }
 }
 
+.group[data-side='bride'] .summary::before {
+  background: var(--theme-bride, currentColor);
+}
+
 .summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
   min-height: 44px;
   padding: 20px 22px;
-  font-size: 17px;
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 600;
   list-style: none;
   cursor: pointer;
+
+  /* 청(신랑 측)·홍(신부 측) 짧은 막대 */
+  &::before {
+    content: '';
+    flex: none;
+    width: 4px;
+    height: 18px;
+    margin-right: 10px;
+    border-radius: 2px;
+    background: var(--theme-groom, currentColor);
+  }
 
   &::-webkit-details-marker {
     display: none;
@@ -40,13 +55,14 @@
 
 /* 오른쪽 '계좌 보기' + 원 안의 화살표: 눌러서 펼친다는 표시 */
 .open {
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 .openLabel {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 400;
   color: var(--theme-text-secondary, #666);
 }
@@ -61,8 +77,8 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--theme-bg-band, #f0f0f0);
-  color: var(--theme-text-secondary, currentColor);
+  background: var(--theme-surface, #fff);
+  color: var(--theme-text-body, currentColor);
   transition: rotate 0.2s;
 }
 
@@ -81,12 +97,12 @@
   align-items: center;
   gap: 12px;
   padding: 14px 0;
-  border-top: 2px solid var(--theme-line, #e5e5e5);
+  border-top: 2px solid var(--theme-surface, #fff);
 }
 
 .who {
-  font-size: 14px;
-  color: var(--theme-text-muted, #888);
+  font-size: 15px;
+  color: var(--theme-text-secondary, #666);
 
   & b {
     margin-left: 2px;
@@ -97,7 +113,7 @@
 
 .num {
   margin-top: 2px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
@@ -107,11 +123,11 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 40px;
-  padding: 0 14px;
+  min-height: 44px;
+  padding: 0 16px;
   border: 0;
   border-radius: 999px;
-  background: var(--theme-bg-band, #f0f0f0);
+  background: var(--theme-surface, #fff);
   color: inherit;
   font: inherit;
   font-size: 14px;

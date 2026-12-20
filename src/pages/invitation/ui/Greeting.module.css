@@ -1,25 +1,45 @@
 .body {
-  margin-top: 40px;
-  font-size: 16px;
-  line-height: 1.85;
-  color: var(--theme-text-secondary);
+  margin-top: 32px;
+  font-size: 17px;
+  line-height: 1.9;
 }
 
+/* 혼주: 가운데 정렬, 이름 앞 청(신랑)·홍(신부) 짧은 막대 */
 .parents {
   display: grid;
-  gap: 10px;
-  margin-top: 56px;
-  font-size: 17px;
+  gap: 8px;
+  margin: 40px auto 0;
+  padding: 22px 16px;
+  border-radius: 14px;
+  background: var(--theme-bg-band);
+}
+
+.row {
+  font-size: 16px;
   font-weight: 400;
+  color: var(--theme-text-secondary);
 
   & b {
+    margin-left: 8px;
+    font-size: 18px;
     font-weight: 600;
+    color: var(--theme-text-body);
+  }
+  & b::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 15px;
+    margin-right: 7px;
+    border-radius: 2px;
+    vertical-align: -1px;
+    background: var(--theme-groom);
+  }
+  &[data-side='bride'] b::before {
+    background: var(--theme-bride);
   }
 }
 
 .relation {
-  margin: 0 0.35em;
-  font-size: 14px;
-  font-weight: 300;
-  color: var(--theme-text-muted);
+  margin-left: 0.25em;
 }

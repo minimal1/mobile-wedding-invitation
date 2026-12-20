@@ -1,23 +1,27 @@
 /*
  * 색 테마. 위계는 Section 이, 색은 여기서 정합니다.
- * warm(기본): 따뜻한 오프화이트 바탕, 짙은 회색 글씨, 채도 낮은 황토빛 주황 포인트
+ * spring(기본) '봄날 대례청': 4월 오후 야외 마당의 밝은 빛.
+ *   흰 바탕, 하늘빛·꽃빛 옅은 띠, 전통 혼례의 청홍(청실홍실)을 포인트로.
+ *   홍은 주 포인트(날짜·아이콘), 청은 신랑 측 / 홍은 신부 측 표시에만 씁니다.
+ * 글씨 대비는 모든 바탕에서 4.5:1 이상 (보조 글씨 #565c64 도 6:1)
+ * 휴대폰이 다크 모드여도 밝은 청첩장으로 보이도록 자동 다크 모드는 두지 않습니다.
  */
 .page {
-  --theme-bg-default: #f6f4ef;
-  --theme-bg-band: #ece9e2;
-  --theme-bg-deep: #34322e;
-  --theme-bg-tone: #dedad1;
-  --theme-text-body: #2b2a27;
-  --theme-text-heading: #2b2a27;
-  --theme-text-secondary: #6d6a63;
-  --theme-text-muted: #a19c92;
-  --theme-accent: #a8722f;
-  --theme-line: #d9d5cc;
-  --theme-button: #dcd8cf;
-  --theme-on-deep: #f1eee7;
-  --theme-on-deep-sub: #bdb8ad;
-  --theme-accent-on-deep: #e3bd85;
-  /* 예전 이름 (계좌·공유·사진 자리가 씁니다) */
+  --theme-bg-default: #fdfdfb;
+  --theme-bg-band: #edf3f7;
+  --theme-bg-blossom: #fcefec;
+  --theme-bg-tone: #e3e9ee;
+  --theme-surface: #ffffff;
+  --theme-text-body: #24272c;
+  --theme-text-heading: #24272c;
+  --theme-text-secondary: #565c64;
+  --theme-text-muted: #646a72;
+  --theme-accent: #bf3a2b;
+  --theme-groom: #2c5a92;
+  --theme-bride: #bf3a2b;
+  --theme-line: #e3e7eb;
+  --theme-line-blossom: #f1d9d4;
+  /* 예전 이름 (공유·사진 자리가 씁니다) */
   --theme-bg-primary: var(--theme-bg-band);
   --theme-bg-secondary: var(--theme-bg-band);
 
@@ -28,58 +32,62 @@
   overflow-x: clip;
   background: var(--theme-bg-default);
   color: var(--theme-text-body);
+  color-scheme: light;
   font-size: 17px;
   font-weight: 300;
   line-height: 1.6;
   word-break: keep-all;
 }
 
-@media (prefers-color-scheme: dark) {
-  .page[data-theme='warm'] {
-    --theme-bg-default: #1b1a18;
-    --theme-bg-band: #24231f;
-    --theme-bg-deep: #2e2c28;
-    --theme-bg-tone: #2f2d29;
-    --theme-text-body: #ebe8e1;
-    --theme-text-heading: #ebe8e1;
-    --theme-text-secondary: #a9a59c;
-    --theme-text-muted: #76726a;
-    --theme-accent: #e0b070;
-    --theme-line: #3a3833;
-    --theme-button: #34322d;
-    color-scheme: dark;
-  }
+/* 예전 디자인 색: 오프화이트 바탕 + 황토빛 주황 */
+.page[data-theme='warm'] {
+  --theme-bg-default: #f6f4ef;
+  --theme-bg-band: #ece9e2;
+  --theme-bg-blossom: #ece9e2;
+  --theme-bg-tone: #dedad1;
+  --theme-surface: #f6f4ef;
+  --theme-text-body: #2b2a27;
+  --theme-text-heading: #2b2a27;
+  --theme-text-secondary: #6d6a63;
+  --theme-text-muted: #6d6a63;
+  --theme-accent: #a8722f;
+  --theme-groom: #2b2a27;
+  --theme-bride: #2b2a27;
+  --theme-line: #d9d5cc;
+  --theme-line-blossom: #d9d5cc;
 }
 
 /* 참고 레포의 색 3가지 (구성은 같고 색만 바뀝니다) */
 .page[data-theme='rose'] {
   --theme-text-secondary: #8b7377;
-  --theme-accent: #c07f89;
-  --theme-accent-on-deep: #e8b9c0;
+  --theme-accent: #b0606c;
+  --theme-bride: #b0606c;
 }
 
 .page[data-theme='classic'] {
   --theme-text-heading: #1d3557;
-  --theme-accent: #a8873f;
-  --theme-bg-deep: #1d3557;
+  --theme-accent: #8a6d2c;
+  --theme-bride: #8a6d2c;
+  --theme-groom: #1d3557;
 }
 
 .page[data-theme='modern'] {
   --theme-bg-default: #fafafa;
   --theme-bg-band: #f0f0f0;
-  --theme-bg-deep: #2a2a2a;
-  --theme-text-secondary: #666;
-  --theme-accent: #555;
-  --theme-accent-on-deep: #ccc;
+  --theme-bg-blossom: #f0f0f0;
+  --theme-text-secondary: #555;
+  --theme-accent: #333;
+  --theme-groom: #333;
+  --theme-bride: #333;
 }
 
 /* 제목 아래 내용과의 간격 */
 .block {
-  margin-top: 48px;
+  margin-top: 40px;
 }
 
 .footer {
-  padding: 80px 28px calc(96px + env(safe-area-inset-bottom));
+  padding: 56px 24px calc(80px + env(safe-area-inset-bottom));
   text-align: center;
 }
 
@@ -90,16 +98,16 @@
 }
 
 .footerDate {
-  margin-top: 6px;
+  margin-top: 4px;
   font-size: 15px;
   color: var(--theme-text-muted);
 }
 
-/* 누르면 살짝 눌리는 느낌 */
+/* 누르면 살짝 눌리는 느낌 (누른 것에만 반응) */
 .page :is(button, a, summary) {
   transition:
     scale 0.12s ease,
-    background-color 0.12s ease;
+    background-color 0.15s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
