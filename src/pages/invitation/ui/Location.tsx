@@ -51,12 +51,12 @@ export function Location() {
   const { venue, transport } = weddingConfig;
 
   return (
-    <Section en="LOCATION" title="오시는 길">
+    <Section label="길 안내" title="오시는 길">
       <div className={styles.venue}>
         <p className={styles.venueName}>{venue.name}</p>
         <p className={styles.address}>{venue.address}</p>
         <a className={styles.tel} href={`tel:${venue.tel}`}>
-          Tel. {venue.tel}
+          전화 {venue.tel}
         </a>
       </div>
 
@@ -69,7 +69,7 @@ export function Location() {
 
       <div className={styles.how}>
         <div className={styles.group}>
-          <h3>내비게이션</h3>
+          <h3>길 찾기 앱</h3>
           <p className={styles.hint}>원하시는 앱을 누르면 길안내가 시작됩니다</p>
           <div className={styles.apps}>
             {mapLinks(venue).map((m) => (

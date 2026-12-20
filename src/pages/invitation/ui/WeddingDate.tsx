@@ -6,7 +6,7 @@ import styles from './WeddingDate.module.css';
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 const pad = (n: number) => String(n).padStart(2, '0');
 
-/** 3. 예식 일시: 날짜 → 그달 달력(식 날 옅은 연지빛 동그라미) → 남은 시간 */
+/** 3. 예식 일시: 날짜 → 그달 달력(식 날 옅은 연지빛 동그라미) → 남은 시간(일 : 시간 : 분 : 초) */
 export function WeddingDate() {
   const { dateTime, groom, bride } = weddingConfig;
   const now = useNow(1000);
@@ -19,10 +19,10 @@ export function WeddingDate() {
     ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
   ];
   const parts = [
-    { label: 'DAYS', value: Math.floor(ms / 86_400_000) },
-    { label: 'HOUR', value: Math.floor(ms / 3_600_000) % 24 },
-    { label: 'MIN', value: Math.floor(ms / 60_000) % 60 },
-    { label: 'SEC', value: Math.floor(ms / 1000) % 60 },
+    { label: '일', value: Math.floor(ms / 86_400_000) },
+    { label: '시간', value: Math.floor(ms / 3_600_000) % 24 },
+    { label: '분', value: Math.floor(ms / 60_000) % 60 },
+    { label: '초', value: Math.floor(ms / 1000) % 60 },
   ];
 
   return (

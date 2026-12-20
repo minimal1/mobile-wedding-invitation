@@ -19,7 +19,7 @@ export function Gallery() {
   };
 
   return (
-    <Section en="GALLERY" title="웨딩 갤러리" className={styles.section}>
+    <Section label="사진첩" title="우리의 모습" className={styles.section}>
       <div className={styles.viewer}>
         <ul
           ref={stripRef}

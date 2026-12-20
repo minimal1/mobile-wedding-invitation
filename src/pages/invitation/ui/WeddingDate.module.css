@@ -41,7 +41,7 @@
   font-weight: 600;
 }
 
-/* 남은 시간: DAYS : HOUR : MIN : SEC */
+/* 남은 시간: 일 : 시간 : 분 : 초 */
 .countdown {
   display: flex;
   justify-content: center;
@@ -67,9 +67,8 @@
     min-width: 40px;
   }
   & small {
-    font-family: var(--theme-font-en);
-    font-size: 11px;
-    letter-spacing: 0.12em;
+    font-family: 'Pretendard Variable', Pretendard, sans-serif;
+    font-size: 12px;
     color: var(--theme-text-muted);
   }
 }

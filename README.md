@@ -2,7 +2,7 @@
 
 [mobile-wedding-card-skill](https://github.com/unoShin/mobile-wedding-card-skill) 의 섹션 구성을
 React 19 + Vite 8 + TypeScript 7 + FSD 로 다시 만든 정적 사이트입니다. 백엔드 없이 GitHub Pages 로 배포합니다.
-화면은 인기 모바일 청첩장의 '종이 질감 클래식' 스타일입니다: 결이 보이는 밝은 종이 바탕(#f7f6f3)에 가운데 정렬, 구역마다 작은 영문 소제목(Cormorant Garamond)과 명조 제목(고운바탕), 본문은 Pretendard입니다. 글자 크기 차이는 작게(본문 16, 제목 20), 구역 사이는 넓게 두고, 색은 일요일·식 날·혼례 순서 번호에만 옅은 연지빛(#9c5560, #f6d9d3)을 씁니다. 휴대폰이 다크 모드여도 밝게 보입니다.
+화면은 인기 모바일 청첩장의 '종이 질감 클래식' 스타일입니다: 결이 보이는 밝은 종이 바탕(#f7f6f3)에 가운데 정렬, 구역마다 작은 한글 소제목(모시는 글, 사진첩 등)과 명조 제목(고운바탕), 본문은 Pretendard입니다. 화면 글에는 영어를 쓰지 않고, 외래어는 앱·버스·로비·내비게이션과 브랜드 이름만 둡니다. 글자 크기 차이는 작게(본문 16, 제목 20), 구역 사이는 넓게 두고, 색은 일요일·식 날·혼례 순서 번호에만 옅은 연지빛(#9c5560, #f6d9d3)을 씁니다. 휴대폰이 다크 모드여도 밝게 보입니다.
 
 | 주소 | 내용 |
 | --- | --- |
@@ -42,7 +42,7 @@ src/
   app/        라우터(해시), 전역 스타일
   pages/      invitation(청첩장, 섹션 컴포넌트 포함)
   widgets/    account-list (두 페이지 공용 계좌 아코디언)
-  features/   share-invitation (공유하기/링크 복사/카카오톡)
+  features/   share-invitation (공유하기/청첩장 주소 복사/카카오톡)
   entities/   wedding (정보·날짜 포맷), photo (사진 목록·이미지)
   shared/     ui(Section: 머리말·제목·보조 문구 위계, Toaster, Petals), lib(복사, 토스트, 타이머), config(경로)
 ```

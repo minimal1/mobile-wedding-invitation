@@ -17,7 +17,7 @@ export function ShareButtons({ path, title, text, kakaoAppKey }: Props) {
 
   const share = async () => {
     const ok = await nativeShare({ title, text, url: url() });
-    if (!ok) await copyText(url(), '링크가 복사되었습니다');
+    if (!ok) await copyText(url(), '청첩장 주소가 복사되었습니다');
   };
 
   const kakao = async () => {
@@ -39,9 +39,9 @@ export function ShareButtons({ path, title, text, kakaoAppKey }: Props) {
         <Icon name="share" size={16} />
         공유하기
       </button>
-      <button type="button" className={styles.btn} onClick={() => copyText(url(), '링크가 복사되었습니다')}>
+      <button type="button" className={styles.btn} onClick={() => copyText(url(), '청첩장 주소가 복사되었습니다')}>
         <Icon name="link" size={16} />
-        링크 복사
+        청첩장 주소 복사
       </button>
     </div>
   );

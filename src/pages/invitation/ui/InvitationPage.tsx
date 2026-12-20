@@ -34,7 +34,7 @@ export function InvitationPage() {
       <Ceremony />
 
       <Section
-        en="ACCOUNT"
+        label="축하의 마음"
         title="마음 전하실 곳"
         sub={['참석이 어려우신 분들을 위해', '계좌를 함께 안내드려요.']}
       >
@@ -43,7 +43,7 @@ export function InvitationPage() {
         </div>
       </Section>
 
-      <Section en="SHARE" title="청첩장 공유하기" sub="소식을 함께 나눠 주세요.">
+      <Section label="함께 나누기" title="청첩장 공유하기" sub="소식을 함께 나눠 주세요.">
         <div className={styles.block}>
           <ShareButtons
             path={ROUTES.friends}

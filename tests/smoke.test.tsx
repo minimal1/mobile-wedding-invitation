@@ -23,7 +23,7 @@ describe('모든 페이지가 빈 화면 없이 그려진다', () => {
     await renderAt('#/');
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(groom.firstName);
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent ?? '');
-    for (const title of ['소중한 분들을 초대합니다', '2027. 04. 24', '웨딩 갤러리', '오시는 길', '혼례 순서', '마음 전하실 곳', '청첩장 공유하기']) {
+    for (const title of ['소중한 분들을 초대합니다', '2027. 04. 24', '우리의 모습', '오시는 길', '혼례 순서', '마음 전하실 곳', '청첩장 공유하기']) {
       expect(headings.some((h) => h.includes(title))).toBe(true);
     }
     expect(screen.getAllByRole('button', { name: /크게 보기/ }).length).toBeGreaterThan(0);

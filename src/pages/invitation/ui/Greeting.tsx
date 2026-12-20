@@ -18,7 +18,7 @@ function ParentsRow({ person }: { person: Person }) {
 export function Greeting() {
   const { greetingTitle, greetingSub, greeting, groom, bride } = weddingConfig;
   return (
-    <Section en="INVITATION" title="소중한 분들을 초대합니다">
+    <Section label="모시는 글" title="소중한 분들을 초대합니다">
       <div className={styles.body}>
         <p className={styles.lead}>
           {greetingTitle.join(' ')}

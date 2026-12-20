@@ -2,7 +2,7 @@
  * 색 테마. 위계는 Section 이, 색은 여기서 정합니다.
  * paper(기본) '종이 질감 클래식': 결이 보이는 밝은 종이 바탕, 먹색 글씨, 부드러운 명조 제목.
  *   색은 거의 쓰지 않고, 일요일과 식 날 표시에만 옅은 연지빛을 씁니다.
- *   글자 크기 차이는 작게(본문 16, 제목 20), 구역 사이는 넓게(120px) 둡니다.
+ *   글자 크기 차이는 작게(본문 16, 제목 20), 구역 사이는 넓게(120px) 둡니다. 화면 글에 영어는 쓰지 않습니다.
  * 글씨 대비는 모든 바탕에서 4.5:1 이상
  * 휴대폰이 다크 모드여도 밝은 청첩장으로 보이도록 자동 다크 모드는 두지 않습니다.
  */
@@ -24,7 +24,6 @@
   --theme-line-blossom: #e2ded8;
   --theme-border: #dcd8d1;
   --theme-font-serif: 'Gowun Batang', 'AppleMyungjo', 'Nanum Myeongjo', serif;
-  --theme-font-en: 'Cormorant Garamond', 'Times New Roman', serif;
   /* 예전 이름 (공유·사진 자리가 씁니다) */
   --theme-bg-primary: var(--theme-surface);
   --theme-bg-secondary: var(--theme-surface);
