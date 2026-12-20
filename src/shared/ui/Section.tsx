@@ -22,7 +22,7 @@ export function Lines({ lines }: { lines: string | string[] }) {
 }
 
 /**
- * 구역 하나. 흰 바탕 한 장 위에서 가운데 정렬로 이어지고, 구역마다 바탕색을 바꾸지 않습니다
+ * 구역 하나. 브런치 글처럼 한 장의 종이 위에서 왼쪽 정렬로 이어지고, 구역마다 바탕색을 바꾸지 않습니다
  * (띠가 번갈아 나오면 슬라이드를 넘기는 느낌이 나서). 제목 > 보조 문구 > 본문 순서의 위계만 둡니다.
  */
 export function Section({ title, sub, className, children }: Props) {

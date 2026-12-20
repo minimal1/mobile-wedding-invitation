@@ -1,14 +1,15 @@
+/* 브런치 글처럼: 왼쪽 정렬, 명조 소제목, 넉넉한 여백. 구역마다 바탕색은 바꾸지 않습니다 */
 .section {
-  padding: 72px 24px;
-  text-align: center;
+  padding: 64px 28px;
 }
 
-/* 위계: 제목 26 > 보조 17 > 본문 17 */
+/* 위계: 명조 제목 26 > 보조 17 > 본문 17 */
 .title {
+  font-family: var(--theme-font-serif);
   font-size: 26px;
-  line-height: 1.3;
-  font-weight: 650;
-  letter-spacing: -0.025em;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   text-wrap: balance;
   color: var(--theme-text-heading);
 }
@@ -16,7 +17,7 @@
 .sub {
   margin-top: 10px;
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.7;
   font-weight: 400;
   color: var(--theme-text-secondary);
 }

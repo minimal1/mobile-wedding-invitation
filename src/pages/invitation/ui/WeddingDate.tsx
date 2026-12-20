@@ -5,7 +5,7 @@ import styles from './WeddingDate.module.css';
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
-/** 3. 예식 일시: 그달 달력(식 날만 홍색 동그라미) + 남은 날 */
+/** 3. 예식 일시: 그달 달력(식 날만 쪽빛 동그라미) + 남은 날 */
 export function WeddingDate() {
   const { dateTime } = weddingConfig;
   const now = useNow(60_000);

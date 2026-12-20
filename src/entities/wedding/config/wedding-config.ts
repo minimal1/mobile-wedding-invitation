@@ -6,7 +6,7 @@ import type { WeddingConfig } from '../model/types';
  * 청첩장 화면(#/)이 이 데이터를 씁니다.
  */
 export const weddingConfig: WeddingConfig = {
-  theme: 'spring',
+  theme: 'paper',
 
   groom: {
     lastName: '전',

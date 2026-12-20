@@ -1,26 +1,23 @@
 .body {
-  margin-top: 32px;
+  margin-top: 28px;
   font-size: 17px;
-  line-height: 1.9;
+  line-height: 1.95;
 }
 
-/* 혼주: 가운데 정렬, 이름 앞 청(신랑)·홍(신부) 짧은 막대 */
+/* 혼주: 글 끝의 서명처럼. 이름 앞 쪽빛(신랑)·연지색(신부) 짧은 막대 */
 .parents {
   display: grid;
-  gap: 8px;
-  margin: 40px auto 0;
-  padding: 22px 16px;
-  border-radius: 14px;
-  background: var(--theme-bg-band);
+  gap: 6px;
+  margin-top: 36px;
 }
 
 .row {
   font-size: 16px;
-  font-weight: 400;
   color: var(--theme-text-secondary);
 
   & b {
     margin-left: 8px;
+    font-family: var(--theme-font-serif);
     font-size: 18px;
     font-weight: 600;
     color: var(--theme-text-body);
@@ -28,7 +25,7 @@
   & b::before {
     content: '';
     display: inline-block;
-    width: 4px;
+    width: 3px;
     height: 15px;
     margin-right: 7px;
     border-radius: 2px;

@@ -2,7 +2,7 @@
 
 [mobile-wedding-card-skill](https://github.com/unoShin/mobile-wedding-card-skill) 의 섹션 구성을
 React 19 + Vite 8 + TypeScript 7 + FSD 로 다시 만든 정적 사이트입니다. 백엔드 없이 GitHub Pages 로 배포합니다.
-화면은 '봄날 대례청'이라는 밝고 무난한 디자인입니다: 흰 바탕 한 장 위에 구역을 가운데 정렬로 이어 붙이고(구역마다 띠색을 바꾸지 않음), 전통 혼례의 청홍(청실홍실)을 포인트로 씁니다(홍은 날짜·아이콘, 청은 신랑 측 표시). 글꼴은 Pretendard 하나, 장식은 줄이고 여백을 넉넉히 둡니다. 휴대폰이 다크 모드여도 밝게 보입니다.
+화면은 '종이와 먹'이라는 디자인입니다: 브런치 글처럼 따뜻한 흰 종이(#fcfbf8) 한 장 위에 먹색 글씨, 명조(Noto Serif KR) 소제목과 Pretendard 본문을 왼쪽 정렬로 이어 '읽는 글'처럼 둡니다. 색은 쪽빛(#3e5277) 하나를 날짜·아이콘·신랑 측 표시에, 연지색(#8c4a3c)을 신부 측·일요일에만 씁니다. 휴대폰이 다크 모드여도 밝게 보입니다.
 
 | 주소 | 내용 |
 | --- | --- |
@@ -12,7 +12,7 @@ React 19 + Vite 8 + TypeScript 7 + FSD 로 다시 만든 정적 사이트입니�
 
 ## 정보 바꾸기
 - 모든 정보: `src/entities/wedding/config/wedding-config.ts` (현재 플레이스홀더)
-  - `theme`: `'spring'`(기본, 흰 바탕 + 청홍) `| 'warm'`(예전 오프화이트 + 황토빛 주황) `| 'rose' | 'classic' | 'modern'` (구성은 같고 색만 바뀜)
+  - `theme`: `'paper'`(기본, 종이와 먹) `| 'spring'`(흰 바탕 + 청홍) `| 'warm'`(예전 오프화이트 + 황토빛 주황) `| 'rose' | 'classic' | 'modern'` (구성은 같고 색만 바뀜)
   - `greetingTitle` / `greetingSub` / `greeting`: 인사말 구역의 큰 제목 / 보조 문구 / 본문
   - `ceremony`: 식순 (단계 이름과 한 줄 설명, 비우면 식순 구역 숨김)
   - `venue.routeMap`: 오시는 길 선 약도의 양쪽 역과 소요 시간 (비우면 약도 숨김)

@@ -1,8 +1,8 @@
-/* 달력: 표 한 장, 선 없이 날짜만. 일요일은 홍색, 식 날은 홍색 동그라미 */
+/* 달력: 표 한 장, 선 없이 날짜만. 일요일은 연지색, 식 날은 쪽빛 동그라미 */
 .calendar {
   width: 100%;
   max-width: 340px;
-  margin: 36px auto 0;
+  margin: 32px 0 0;
   border-collapse: collapse;
   table-layout: fixed;
   font-variant-numeric: tabular-nums;
@@ -15,11 +15,12 @@
   }
   & td {
     height: 44px;
+    text-align: center;
     font-size: 16px;
     font-weight: 400;
   }
   & [data-sun] {
-    color: var(--theme-accent);
+    color: var(--theme-sunday);
   }
 }
 
