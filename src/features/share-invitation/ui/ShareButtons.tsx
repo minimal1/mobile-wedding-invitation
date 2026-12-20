@@ -1,4 +1,5 @@
 import { copyText, showToast } from '@/shared/lib';
+import { Icon } from '@/shared/ui';
 import { buildShareUrl, kakaoShare, nativeShare } from '../model/share';
 import styles from './ShareButtons.module.css';
 
@@ -35,9 +36,11 @@ export function ShareButtons({ path, title, text, kakaoAppKey }: Props) {
         </button>
       )}
       <button type="button" className={styles.btn} onClick={share}>
+        <Icon name="share" size={16} />
         공유하기
       </button>
       <button type="button" className={styles.btn} onClick={() => copyText(url(), '링크가 복사되었습니다')}>
+        <Icon name="link" size={16} />
         링크 복사
       </button>
     </div>

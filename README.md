@@ -6,7 +6,7 @@ React 19 + Vite 8 + TypeScript 7 + FSD 로 다시 만든 정적 사이트입니�
 
 | 주소 | 내용 |
 | --- | --- |
-| `#/` | 친구용: 표지 사진 → 인사말/혼주 → 예식 일시·남은 날 → 갤러리(옆으로 넘기기, 크게 보기) → 오시는 길(선 약도·지도 앱) → 계좌 → 공유, 배경음악·꽃잎(선택) |
+| `#/` | 친구용: 표지 사진 → 인사말/혼주 → 예식 일시·남은 날 → 갤러리(옆으로 넘기기, 크게 보기) → 오시는 길(선 약도·지도 앱) → 식순(전통혼례 홀기) → 계좌 → 공유, 배경음악·꽃잎(선택) |
 
 참고 레포의 RSVP·방명록은 백엔드가 필요해서 넣지 않았습니다.
 
@@ -14,12 +14,14 @@ React 19 + Vite 8 + TypeScript 7 + FSD 로 다시 만든 정적 사이트입니�
 - 모든 정보: `src/entities/wedding/config/wedding-config.ts` (현재 플레이스홀더)
   - `theme`: `'warm'`(기본) `| 'rose' | 'classic' | 'modern'` (구성은 같고 색만 바뀜)
   - `greetingTitle` / `greetingSub` / `greeting`: 인사말 구역의 큰 제목 / 보조 문구 / 본문
+  - `ceremony`: 식순 (단계 이름과 한 줄 설명, 비우면 식순 구역 숨김)
   - `venue.routeMap`: 오시는 길 선 약도의 양쪽 역과 소요 시간 (비우면 약도 숨김)
   - `bgm`: `public/` 에 mp3 를 넣고 `'./bgm.mp3'` 처럼 입력 (비우면 버튼 숨김)
   - `kakaoAppKey`: 카카오 JavaScript 키 (비우면 카카오 버튼 숨김)
 - 카카오톡 미리보기 제목/설명: `index.html` 의 `<title>`, `og:*` / 이미지: `public/og.png` (1200×630)
   - `og:image`, `og:url` 은 배포 주소(https://minimal1.github.io/mobile-wedding-invitation/) 기준 전체 주소로 적어야 미리보기에 뜹니다
 - 사진: `photos-original/` 에 원본을 넣고 `npm run photos` (대표 사진은 파일 이름을 `main` 으로 시작)
+- 갤러리 사진은 구글 드라이브 '모청사진' 폴더에서 매일 자동으로 가져와요 (설정: [docs/drive-photo-sync.md](docs/drive-photo-sync.md)). 순서는 `src/entities/photo/config/gallery-order.ts`
 
 ## 명령어
 ```bash
@@ -31,7 +33,7 @@ npm run build
 ```
 
 ## 배포
-`main` 에 push 하면 `.github/workflows/deploy.yml` 이 테스트·FSD 검사·빌드 후 GitHub Pages 에 올립니다.
+`main` 에 push 하거나 매일 새벽 4시(한국시간)에 `.github/workflows/deploy.yml` 이 테스트·FSD 검사·드라이브 사진 가져오기·빌드 후 GitHub Pages 에 올립니다.
 저장소 Settings → Pages → Source 를 **GitHub Actions** 로 한 번 설정해 주세요.
 
 ## 구조 (FSD)

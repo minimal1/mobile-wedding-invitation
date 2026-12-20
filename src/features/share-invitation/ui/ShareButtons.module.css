@@ -6,6 +6,9 @@
 }
 
 .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-height: 48px;
   padding: 0 22px;
   border: 0;
@@ -16,6 +19,10 @@
   font-size: 15px;
   font-weight: 400;
   cursor: pointer;
+
+  & svg {
+    color: var(--theme-accent, currentColor);
+  }
 
   &[data-kakao] {
     border-color: #fee500;

@@ -47,6 +47,13 @@ export interface Account {
   holder: string;
 }
 
+export interface CeremonyStep {
+  /** 예: 전안례 */
+  title: string;
+  /** 한 줄 설명 */
+  desc: string;
+}
+
 export type ThemeName = 'warm' | 'rose' | 'classic' | 'modern';
 
 export interface WeddingConfig {
@@ -64,6 +71,8 @@ export interface WeddingConfig {
   greetingSub: string[];
   /** 친구용 인사말 본문 */
   greeting: string[];
+  /** 혼례 순서 (홀기). 비우면 식순 구역을 숨깁니다 */
+  ceremony: CeremonyStep[];
   accounts: { groom: Account[]; bride: Account[] };
   /** 배경음악 파일 경로 (public/ 기준). 비우면 버튼이 숨겨집니다 */
   bgm: string;

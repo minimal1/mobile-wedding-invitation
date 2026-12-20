@@ -29,6 +29,7 @@
 }
 
 .item {
+  position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
@@ -40,15 +41,37 @@
   cursor: zoom-in;
 }
 
+/* 사진 모서리의 돋보기: 누르면 크게 볼 수 있다는 표시 */
+.zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgb(30 28 25 / 0.55);
+  color: #f6f4ef;
+  backdrop-filter: blur(4px);
+}
+
+.hint {
+  margin-top: 20px;
+  padding-inline: 28px;
+  font-size: 14px;
+  color: var(--theme-text-secondary);
+}
+
 .nav {
   display: flex;
   justify-content: center;
   gap: 12px;
-  margin-top: 28px;
+  margin-top: 16px;
 
   & button {
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
     border: 0;
     border-radius: 50%;
     background: var(--theme-button);

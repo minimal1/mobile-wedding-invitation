@@ -1,5 +1,6 @@
 import type { Account } from '@/entities/wedding';
 import { copyText } from '@/shared/lib';
+import { Icon } from '@/shared/ui';
 import styles from './AccountList.module.css';
 
 interface Props {
@@ -22,7 +23,12 @@ export function AccountList({ accounts }: Props) {
         <details key={g.key} name="accounts" className={styles.group}>
           <summary className={styles.summary}>
             {g.title}
-            <span className={styles.chevron} aria-hidden />
+            <span className={styles.open}>
+              <span className={styles.openLabel}>계좌 보기</span>
+              <span className={styles.chevron} aria-hidden>
+                <Icon name="chevron" size={18} />
+              </span>
+            </span>
           </summary>
           <ul className={styles.items}>
             {g.list.map((a) => (
@@ -41,6 +47,7 @@ export function AccountList({ accounts }: Props) {
                   onClick={() => copyText(`${a.bank} ${a.number}`, '계좌번호가 복사되었습니다')}
                   aria-label={`${a.relation} ${a.holder} 계좌번호 복사`}
                 >
+                  <Icon name="copy" size={16} />
                   복사
                 </button>
               </li>

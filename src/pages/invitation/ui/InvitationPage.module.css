@@ -94,3 +94,15 @@
   font-size: 15px;
   color: var(--theme-text-muted);
 }
+
+/* 누르면 살짝 눌리는 느낌 */
+.page :is(button, a, summary) {
+  transition:
+    scale 0.12s ease,
+    background-color 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.page :is(button, a, summary):active {
+  scale: 0.97;
+}

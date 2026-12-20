@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { galleryPhotos, PhotoImage } from '@/entities/photo';
-import { Section } from '@/shared/ui';
+import { Icon, Section } from '@/shared/ui';
 import styles from './Gallery.module.css';
 import { Lightbox } from './Lightbox';
 
@@ -30,10 +30,14 @@ export function Gallery() {
           <li key={p.id}>
             <button type="button" className={styles.item} onClick={() => setOpen(i)} aria-label={`${p.label} 크게 보기`}>
               <PhotoImage photo={p} variant="thumb" />
+              <span className={styles.zoom} aria-hidden="true">
+                <Icon name="zoom" size={20} />
+              </span>
             </button>
           </li>
         ))}
       </ul>
+      <p className={styles.hint}>옆으로 넘기고, 누르면 크게 볼 수 있어요</p>
       <div className={styles.nav}>
         <button type="button" onClick={() => step(-1)} aria-label="이전 사진">
           ‹

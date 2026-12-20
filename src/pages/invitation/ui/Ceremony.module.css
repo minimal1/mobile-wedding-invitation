@@ -1,0 +1,54 @@
+/* 번호 원을 3px 세로선으로 이은 순서 목록 */
+.steps {
+  margin-top: 48px;
+  list-style: none;
+  text-align: left;
+
+  & > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+  & > li:last-child {
+    padding-bottom: 0;
+  }
+  /* 다음 번호까지 잇는 선 */
+  & > li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 16.5px;
+    top: 36px;
+    bottom: 0;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--theme-line);
+  }
+}
+
+.num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--theme-bg-band);
+  color: var(--theme-accent);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  padding-top: 5px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.desc {
+  margin-top: 2px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--theme-text-secondary);
+}

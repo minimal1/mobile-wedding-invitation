@@ -4,6 +4,7 @@ import { ROUTES } from '@/shared/config';
 import { Petals, Section } from '@/shared/ui';
 import { AccountList } from '@/widgets/account-list';
 import { BgmToggle } from './BgmToggle';
+import { Ceremony } from './Ceremony';
 import { Cover } from './Cover';
 import { Gallery } from './Gallery';
 import { Greeting } from './Greeting';
@@ -13,7 +14,7 @@ import { WeddingDate } from './WeddingDate';
 
 /**
  * 친구용 청첩장. 장식은 줄이고 여백을 넉넉히 둔 구성입니다.
- * 표지 → 인사말·혼주 → 예식 일시·남은 날 → 갤러리 → 오시는 길 → 계좌 → 공유
+ * 표지 → 인사말·혼주 → 예식 일시·남은 날 → 갤러리 → 오시는 길 → 식순 → 계좌 → 공유
  * (RSVP·방명록은 넣지 않음)
  */
 export function InvitationPage() {
@@ -30,6 +31,7 @@ export function InvitationPage() {
       <WeddingDate />
       <Gallery />
       <Location />
+      <Ceremony />
 
       <Section
         eyebrow="마음 전하실 곳"

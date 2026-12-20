@@ -1,10 +1,22 @@
 .tel {
-  margin-top: 8px;
-  font-size: 15px;
+  margin-top: 16px;
 
   & a {
-    color: var(--theme-text-muted);
-    text-underline-offset: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--theme-bg-band);
+    color: var(--theme-text-body);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+
+    & svg {
+      color: var(--theme-accent);
+    }
   }
 }
 
@@ -52,10 +64,13 @@
   gap: 8px;
   margin-bottom: 40px;
 
+  /* 누를 수 있는 곳: 띠색 버튼 + 아이콘 */
   & > * {
-    display: grid;
-    place-items: center;
-    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 52px;
     padding: 0 8px;
     border: 0;
     border-radius: 14px;
@@ -63,9 +78,14 @@
     color: var(--theme-text-body);
     font: inherit;
     font-size: 15px;
-    font-weight: 400;
+    font-weight: 500;
     text-decoration: none;
     cursor: pointer;
+
+    & svg {
+      flex: none;
+      color: var(--theme-accent);
+    }
   }
 }
 

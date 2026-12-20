@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # 매일 새벽 4시(한국시간)에 드라이브 '모청사진' 폴더의 사진을 가져와 다시 배포
+  schedule:
+    - cron: '0 19 * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,6 +29,12 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run lint:fsd
+      # 설정(docs/drive-photo-sync.md)이 없으면 건너뛰고 저장소의 사진을 씁니다
+      - name: 드라이브 모청사진 가져오기
+        env:
+          GDRIVE_SERVICE_ACCOUNT_KEY: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_KEY }}
+          GDRIVE_PHOTO_FOLDER_ID: ${{ vars.GDRIVE_PHOTO_FOLDER_ID }}
+        run: npm run photos:sync
       - run: npm run build
       - uses: actions/upload-pages-artifact@v4
         with:
