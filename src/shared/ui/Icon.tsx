@@ -7,8 +7,12 @@ const PATHS = {
   link: 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1 M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1',
   zoom: 'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z M20 20l-4-4 M11 8v6 M8 11h6',
   chevron: 'M6 9l6 6 6-6',
-  left: 'M15 6l-6 6 6 6',
-  right: 'M9 6l6 6-6 6',
+  pin: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z M12 7.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z',
+  image: 'M4 5h16v14H4z M4 16l5-5 4 4 3-3 4 4',
+  list: 'M9 6h11 M9 12h11 M9 18h11 M4 6h.01 M4 12h.01 M4 18h.01',
+  gift: 'M4 10h16v10H4z M3 7h18v3H3z M12 7v13 M12 7c-2-4-6-3-5 0 M12 7c2-4 6-3 5 0',
+  mail: 'M3 6h18v12H3z M3 7l9 6 9-6',
+  close: 'M6 6l12 12 M18 6L6 18',
 } as const;
 
 export type IconName = keyof typeof PATHS;

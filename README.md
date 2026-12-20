@@ -6,7 +6,7 @@ React 19 + Vite 8 + TypeScript 7 + FSD 로 다시 만든 정적 사이트입니�
 
 | 주소 | 내용 |
 | --- | --- |
-| `#/` | 청첩장: 표지 사진 → 인사말/혼주 → 예식 일시·남은 날 → 갤러리(옆으로 넘기기, 크게 보기) → 오시는 길(선 약도·지도 앱) → 식순(전통혼례 홀기) → 계좌 → 공유, 배경음악·꽃잎(선택) |
+| `#/` | 청첩장 '한 장 카드': 화면 한 장에 표지 사진·이름·일시(남은 날)·장소·혼주. 아래 버튼 다섯 개(인사말, 오시는 길, 사진, 혼례 순서, 마음 전하기)와 사진 위 공유 버튼을 누르면 아래에서 시트가 올라옵니다. 배경음악·꽃잎(선택) |
 
 참고 레포의 RSVP·방명록은 백엔드가 필요해서 넣지 않았습니다.
 
@@ -40,10 +40,10 @@ npm run build
 ```
 src/
   app/        라우터(해시), 전역 스타일
-  pages/      invitation(청첩장, 섹션 컴포넌트 포함)
+  pages/      invitation(청첩장 카드, 시트와 시트 내용 컴포넌트 포함)
   widgets/    account-list (두 페이지 공용 계좌 아코디언)
   features/   share-invitation (공유하기/링크 복사/카카오톡)
   entities/   wedding (정보·날짜 포맷), photo (사진 목록·이미지)
-  shared/     ui(Section: 머리말·제목·보조 문구 위계, Toaster, Petals), lib(복사, 토스트, 타이머), config(경로)
+  shared/     ui(Icon, Toaster, Petals), lib(복사, 토스트, 타이머), config(경로)
 ```
-한 페이지에서만 쓰는 섹션은 FSD 2.1 권장(pages first)대로 페이지 안에 둡니다.
+한 페이지에서만 쓰는 시트 내용은 FSD 2.1 권장(pages first)대로 페이지 안에 둡니다.
