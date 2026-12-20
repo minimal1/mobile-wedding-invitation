@@ -2,57 +2,26 @@
  * 구글 드라이브 '모청사진' 폴더의 사진을 photos-original/ 로 가져온 뒤 최적화까지 합니다.
  * 배포(GitHub Actions)가 매일 이 스크립트를 돌려서, 드라이브에 사진을 올리기만 하면 다음 배포에 보입니다.
  *
- * 필요한 값 (설정 방법은 docs/drive-photo-sync.md)
- *   GDRIVE_SERVICE_ACCOUNT_KEY : 서비스 계정 키 JSON 전체 (GitHub 저장소 Secret)
- *   GDRIVE_PHOTO_FOLDER_ID     : 드라이브 폴더 ID (GitHub 저장소 Variable)
+ * 로그인은 키 파일 없이 워크로드 아이덴티티 제휴로 합니다. 배포 작업이 google-github-actions/auth 로
+ * 그때그때 짧게 쓰는 읽기 전용 토큰을 받아 넘겨 줍니다. (설정 방법은 docs/drive-photo-sync.md)
+ *   GDRIVE_ACCESS_TOKEN    : 드라이브 읽기 전용 토큰 (배포 작업이 넣어 줌)
+ *   GDRIVE_PHOTO_FOLDER_ID : 드라이브 폴더 ID (GitHub 저장소 Variable)
  * 둘 중 하나라도 없으면 아무것도 하지 않고 넘어갑니다 (저장소에 커밋된 사진으로 배포).
  *
- * 추가 패키지 없이 Node 내장 fetch·crypto 만 씁니다. 키 내용은 절대 출력하지 않습니다.
+ * 추가 패키지 없이 Node 내장 fetch 만 씁니다. 토큰은 출력하지 않습니다.
  * 사용: npm run photos:sync
  */
-import { createSign } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const KEY = process.env.GDRIVE_SERVICE_ACCOUNT_KEY;
+const TOKEN = process.env.GDRIVE_ACCESS_TOKEN;
 const FOLDER = process.env.GDRIVE_PHOTO_FOLDER_ID;
 const OUT = 'photos-original';
 const TYPES = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };
 
-if (!KEY || !FOLDER) {
-  console.log('드라이브 설정(GDRIVE_SERVICE_ACCOUNT_KEY, GDRIVE_PHOTO_FOLDER_ID)이 없어 저장소의 사진을 그대로 씁니다.');
+if (!TOKEN || !FOLDER) {
+  console.log('드라이브 설정(GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_SERVICE_ACCOUNT, GDRIVE_PHOTO_FOLDER_ID)이 없어 저장소의 사진을 그대로 씁니다.');
   process.exit(0);
-}
-
-let key;
-try {
-  key = JSON.parse(KEY);
-} catch {
-  throw new Error('GDRIVE_SERVICE_ACCOUNT_KEY 가 올바른 JSON 이 아니에요. 키 파일 내용을 통째로 붙여 넣었는지 확인해 주세요.');
-}
-
-/** 서비스 계정으로 읽기 전용 토큰 받기 (JWT bearer) */
-async function accessToken() {
-  const now = Math.floor(Date.now() / 1000);
-  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
-  const unsigned = `${b64({ alg: 'RS256', typ: 'JWT' })}.${b64({
-    iss: key.client_email,
-    scope: 'https://www.googleapis.com/auth/drive.readonly',
-    aud: 'https://oauth2.googleapis.com/token',
-    iat: now,
-    exp: now + 3600,
-  })}`;
-  const signature = createSign('RSA-SHA256').update(unsigned).sign(key.private_key, 'base64url');
-  const res = await fetch('https://oauth2.googleapis.com/token', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-      assertion: `${unsigned}.${signature}`,
-    }),
-  });
-  if (!res.ok) throw new Error(`구글 로그인 실패 (${res.status}). 키가 맞는지, Drive API 를 켰는지 확인해 주세요.`);
-  return (await res.json()).access_token;
 }
 
 /** 파일 이름을 안전하게 (경로 문자 제거, 확장자 보장) */
@@ -62,8 +31,7 @@ function safeName(name, mimeType) {
   return n;
 }
 
-const token = await accessToken();
-const auth = { Authorization: `Bearer ${token}` };
+const auth = { Authorization: `Bearer ${TOKEN}` };
 
 const files = [];
 let pageToken = '';
@@ -77,7 +45,7 @@ do {
   });
   if (pageToken) params.set('pageToken', pageToken);
   const res = await fetch(`https://www.googleapis.com/drive/v3/files?${params}`, { headers: auth });
-  if (!res.ok) throw new Error(`폴더 목록을 못 읽었어요 (${res.status}). 폴더를 서비스 계정에 공유했는지, 폴더 ID 가 맞는지 확인해 주세요.`);
+  if (!res.ok) throw new Error(`폴더 목록을 못 읽었어요 (${res.status}). 폴더를 서비스 계정 이메일에 공유했는지, 폴더 ID 가 맞는지 확인해 주세요.`);
   const body = await res.json();
   files.push(...body.files);
   pageToken = body.nextPageToken ?? '';

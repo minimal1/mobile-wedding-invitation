@@ -29,10 +29,20 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run lint:fsd
-      # 설정(docs/drive-photo-sync.md)이 없으면 건너뛰고 저장소의 사진을 씁니다
+      # 키 파일 없이 워크로드 아이덴티티 제휴로 드라이브 읽기 전용 토큰을 받습니다 (docs/drive-photo-sync.md)
+      # 설정이 없으면 이 단계는 건너뛰고 저장소의 사진을 씁니다
+      - id: gauth
+        if: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' && vars.GCP_SERVICE_ACCOUNT != '' && vars.GDRIVE_PHOTO_FOLDER_ID != '' }}
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
       - name: 드라이브 모청사진 가져오기
         env:
-          GDRIVE_SERVICE_ACCOUNT_KEY: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_KEY }}
+          GDRIVE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
           GDRIVE_PHOTO_FOLDER_ID: ${{ vars.GDRIVE_PHOTO_FOLDER_ID }}
         run: npm run photos:sync
       - run: npm run build
