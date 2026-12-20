@@ -112,8 +112,24 @@
   }
   & small {
     display: block;
+    margin-top: 4px;
     font-size: 14px;
     font-weight: 300;
     color: var(--theme-text-muted);
   }
+}
+
+/* 역·정류장·노선은 줄마다 본문 글씨로, 도보 시간 같은 보조 정보만 뒤에 작게 */
+.line {
+  display: block;
+}
+
+.line + .line {
+  margin-top: 2px;
+}
+
+.sub {
+  margin-left: 8px;
+  font-size: 14px;
+  color: var(--theme-text-secondary);
 }
