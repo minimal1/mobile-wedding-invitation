@@ -22,9 +22,9 @@ body {
   min-height: 100%;
 }
 
-/* PC 에서는 옅은 하늘빛 바깥 배경 위에 모바일 폭 화면 (다크 모드에서도 밝게) */
+/* PC 에서는 한 톤 진한 종이색 바깥 배경 위에 모바일 폭 화면 (다크 모드에서도 밝게) */
 body {
-  background: #e4ebf0;
+  background: #ece8e1;
 }
 
 img {
@@ -37,6 +37,6 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--theme-accent, #bf3a2b);
+  outline: 3px solid var(--theme-accent, #3e5277);
   outline-offset: 2px;
 }
