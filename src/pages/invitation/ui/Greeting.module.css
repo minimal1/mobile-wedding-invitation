@@ -1,45 +1,89 @@
 .body {
-  margin-top: 32px;
-  font-size: 17px;
-  line-height: 1.9;
+  margin-top: 36px;
+  font-size: 16px;
+  line-height: 2;
+  color: var(--theme-text-secondary);
 }
 
-/* 혼주: 가운데 정렬, 이름 앞 청(신랑)·홍(신부) 짧은 막대 */
+.lead {
+  margin-bottom: 20px;
+  color: var(--theme-text-body);
+}
+
+/* 인사말 위 시 한 대목: 먹색보다 한 톤 옅게, 명조로 */
+.poem {
+  margin: 36px 0 0;
+}
+
+.verse {
+  margin: 0;
+  font-family: var(--theme-font-serif);
+  font-size: 15px;
+  line-height: 2;
+  color: var(--theme-text-secondary);
+
+  & p + p {
+    margin-top: 20px;
+  }
+}
+
+.credit {
+  margin-top: 20px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--theme-text-muted);
+}
+
+/* 시와 인사말 사이에도 같은 짧은 선 */
+.poem + .body {
+  padding-top: 36px;
+  border-top: 0;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 40px;
+    margin-left: -20px;
+    border-top: 1px solid var(--theme-border);
+  }
+}
+
+/* 인사말과 혼주 사이 짧은 선 하나 */
+.rule {
+  width: 40px;
+  margin: 40px auto;
+  border: 0;
+  border-top: 1px solid var(--theme-border);
+}
+
 .parents {
   display: grid;
   gap: 8px;
-  margin: 40px auto 0;
-  padding: 22px 16px;
-  border-radius: 14px;
-  background: var(--theme-bg-band);
 }
 
 .row {
   font-size: 16px;
-  font-weight: 400;
-  color: var(--theme-text-secondary);
 
   & b {
-    margin-left: 8px;
-    font-size: 18px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--theme-text-body);
-  }
-  & b::before {
-    content: '';
-    display: inline-block;
-    width: 4px;
-    height: 15px;
-    margin-right: 7px;
-    border-radius: 2px;
-    vertical-align: -1px;
-    background: var(--theme-groom);
-  }
-  &[data-side='bride'] b::before {
-    background: var(--theme-bride);
   }
 }
 
+.dot {
+  margin: 0 4px;
+  color: var(--theme-text-muted);
+}
+
 .relation {
-  margin-left: 0.25em;
+  margin: 0 10px 0 2px;
+  font-size: 15px;
+  color: var(--theme-text-muted);
+}
+
+.row .child {
+  font-weight: 600;
 }

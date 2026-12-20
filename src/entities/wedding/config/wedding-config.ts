@@ -6,7 +6,7 @@ import type { WeddingConfig } from '../model/types';
  * 청첩장 화면(#/)이 이 데이터를 씁니다.
  */
 export const weddingConfig: WeddingConfig = {
-  theme: 'spring',
+  theme: 'paper',
 
   groom: {
     lastName: '전',
@@ -76,6 +76,24 @@ export const weddingConfig: WeddingConfig = {
     '오셔서 따뜻하게 축복해 주시면',
     '더없는 기쁨이겠습니다.',
   ],
+
+  // 인사말 위에 싣는 짧은 시. 한 줄에 한 항목, '' 는 연 바꿈이에요. 비워 두면 시 자리는 보이지 않아요.
+  // 다른 분의 시를 실을 때는 title, author 를 채우면 아래에 "시인, 「제목」 중에서"가 붙어요.
+  poem: {
+    title: '',
+    author: '',
+    lines: [
+      '봄볕이 마당에 내려앉는 날',
+      '서로의 이름을 처음처럼 부릅니다',
+      '',
+      '꽃잎이 손등에 내려앉듯',
+      '조용히, 그러나 오래',
+      '곁에 머물겠습니다',
+      '',
+      '오늘부터 우리의 계절은',
+      '언제나 봄이겠습니다',
+    ],
+  },
 
   // 전통혼례 홀기의 큰 절차 (설명은 종이 청첩장 시안과 같은 문구)
   ceremony: [

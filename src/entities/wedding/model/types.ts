@@ -64,10 +64,18 @@ export interface CeremonyStep {
   desc: string;
 }
 
-export type ThemeName = 'spring' | 'warm' | 'rose' | 'classic' | 'modern';
+export interface Poem {
+  /** 시 제목 (낫표 없이). 비워 두면 출처 줄에 시인 이름만 나옵니다 */
+  title: string;
+  /** 시인 이름. 비워 두면 출처 줄을 숨깁니다 */
+  author: string;
+  lines: string[];
+}
+
+export type ThemeName = 'paper' | 'spring' | 'warm' | 'rose' | 'classic' | 'modern';
 
 export interface WeddingConfig {
-  /** 색 테마. spring 이 기본(흰 바탕 + 청홍 포인트), warm 은 예전 오프화이트 + 황토빛 주황, 나머지는 참고 레포의 3가지 색 */
+  /** 색 테마. paper 가 기본(종이 질감 클래식), spring 은 직전 흰 바탕 + 청홍, warm 은 예전 오프화이트 + 황토빛 주황, 나머지는 참고 레포의 3가지 색 */
   theme: ThemeName;
   groom: Person;
   bride: Person;
@@ -81,6 +89,11 @@ export interface WeddingConfig {
   greetingSub: string[];
   /** 친구용 인사말 본문 */
   greeting: string[];
+  /**
+   * 인사말 위에 싣는 시 한 대목. lines 가 비어 있으면 아무것도 그리지 않습니다.
+   * lines 는 한 줄에 한 항목이고, 빈 문자열('')을 넣으면 연이 바뀝니다.
+   */
+  poem: Poem;
   /** 혼례 순서 (홀기). 비우면 식순 구역을 숨깁니다 */
   ceremony: CeremonyStep[];
   accounts: { groom: Account[]; bride: Account[] };

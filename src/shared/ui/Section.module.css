@@ -1,22 +1,28 @@
 .section {
-  padding: 72px 24px;
-  text-align: center;
+  padding: 60px 28px;
+  margin-top: 60px;
 }
 
-/* 위계: 제목 26 > 보조 17 > 본문 17 */
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--theme-text-muted);
+}
+
 .title {
-  font-size: 26px;
-  line-height: 1.3;
-  font-weight: 650;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
+  margin-top: 6px;
+  font-family: var(--theme-font-serif);
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--theme-text-heading);
 }
 
 .sub {
-  margin-top: 10px;
-  font-size: 17px;
-  line-height: 1.6;
-  font-weight: 400;
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.8;
   color: var(--theme-text-secondary);
 }

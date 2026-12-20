@@ -13,7 +13,7 @@ import { Location } from './Location';
 import { WeddingDate } from './WeddingDate';
 
 /**
- * 청첩장. 밝은 흰 바탕에 장식은 줄이고 여백을 넉넉히 둔 구성입니다.
+ * 청첩장 '종이 질감 클래식'. 결이 보이는 밝은 종이 위에 가운데 정렬, 작은 영문 소제목과 명조 제목, 넓은 여백.
  * 표지 → 인사말·혼주 → 예식 일시·남은 날 → 갤러리 → 오시는 길 → 식순 → 계좌 → 공유
  * (RSVP·방명록은 넣지 않음)
  */
@@ -34,7 +34,8 @@ export function InvitationPage() {
       <Ceremony />
 
       <Section
-        title={['축하의 마음을', '전해 주세요']}
+        label="축하의 마음"
+        title="마음 전하실 곳"
         sub={['참석이 어려우신 분들을 위해', '계좌를 함께 안내드려요.']}
       >
         <div className={styles.block}>
@@ -42,7 +43,7 @@ export function InvitationPage() {
         </div>
       </Section>
 
-      <Section title="청첩장 공유하기" sub="소식을 함께 나눠 주세요.">
+      <Section label="함께 나누기" title="청첩장 공유하기" sub="소식을 함께 나눠 주세요.">
         <div className={styles.block}>
           <ShareButtons
             path={ROUTES.friends}
