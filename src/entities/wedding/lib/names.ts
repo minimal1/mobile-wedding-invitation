@@ -10,7 +10,6 @@ export function mapLinks(venue: Venue) {
   return [
     { key: 'naver', label: '네이버 지도', href: `https://map.naver.com/p/search/${q}` },
     { key: 'kakao', label: '카카오맵', href: `https://map.kakao.com/link/search/${q}` },
-    { key: 'tmap', label: '티맵', href: `https://apis.openapi.sk.com/tmap/app/routes?goalname=${q}` },
   ];
 }
 
