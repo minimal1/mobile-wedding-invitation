@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { mapLinks, weddingConfig, type Venue } from '@/entities/wedding';
 import { copyText } from '@/shared/lib';
 import { Icon, Section } from '@/shared/ui';
@@ -36,54 +37,67 @@ function RouteMap({ route }: { route: NonNullable<Venue['routeMap']> }) {
   );
 }
 
-/** 5. 오시는 길: 예식장 이름·주소 + 선 약도 + 지도 앱 버튼 + 교통편 목록 */
+/** 노선 색 점: 지하철·버스 노선은 실제 노선 색으로, 나머지는 회색 */
+const LINE_COLORS: [RegExp, string][] = [
+  [/^1호선/, '#0052a4'],
+  [/^6호선/, '#cd7c2f'],
+  [/^간선/, '#3d5bab'],
+  [/^지선/, '#53b332'],
+];
+const lineColor = (text: string) => LINE_COLORS.find(([re]) => re.test(text))?.[1];
+
+/** 5. 오시는 길: 예식장 이름·주소 → 선 약도 → 주소 복사·지도 앱 → 교통편 (교통편만 왼쪽 정렬) */
 export function Location() {
   const { venue, transport } = weddingConfig;
 
   return (
-    <Section title="오시는 길">
+    <Section en="LOCATION" title="오시는 길">
       <div className={styles.venue}>
         <p className={styles.venueName}>{venue.name}</p>
         <p className={styles.address}>{venue.address}</p>
         <a className={styles.tel} href={`tel:${venue.tel}`}>
-          <Icon name="phone" size={16} />
-          예식장 {venue.tel}
+          Tel. {venue.tel}
         </a>
       </div>
 
       {venue.routeMap && <RouteMap route={venue.routeMap} />}
 
-      <div className={styles.buttons}>
-        <button type="button" onClick={() => copyText(venue.address, '주소가 복사되었습니다')}>
-          <Icon name="copy" />
-          주소 복사
-        </button>
-        {mapLinks(venue).map((m) => (
-          <a key={m.key} href={m.href} target="_blank" rel="noreferrer">
-            {m.label}
-            <Icon name="external" size={16} />
-          </a>
-        ))}
-      </div>
+      <button type="button" className={styles.copy} onClick={() => copyText(venue.address, '주소가 복사되었습니다')}>
+        <Icon name="copy" size={16} />
+        주소 복사하기
+      </button>
 
-      <dl className={styles.how}>
+      <div className={styles.how}>
+        <div className={styles.group}>
+          <h3>내비게이션</h3>
+          <p className={styles.hint}>원하시는 앱을 누르면 길안내가 시작됩니다</p>
+          <div className={styles.apps}>
+            {mapLinks(venue).map((m) => (
+              <a key={m.key} href={m.href} target="_blank" rel="noreferrer">
+                {m.label}
+              </a>
+            ))}
+          </div>
+        </div>
         {transport.map((t) => (
-          <div key={t.title}>
-            <dt>{t.title}</dt>
-            <dd>
+          <div key={t.title} className={styles.group}>
+            <h3>{t.title}</h3>
+            <ul>
               {t.lines.map((l) => (
-                <span key={l.text} className={styles.line}>
+                <li key={l.text} style={{ '--dot': lineColor(l.text) } as CSSProperties} data-dot={lineColor(l.text) ? '' : undefined}>
                   {l.text}
                   {l.sub && <span className={styles.sub}>{l.sub}</span>}
-                </span>
+                </li>
               ))}
-              {t.notes?.map((n) => (
-                <small key={n}>{n}</small>
-              ))}
-            </dd>
+            </ul>
+            {t.notes?.map((n) => (
+              <p key={n} className={styles.note}>
+                {n}
+              </p>
+            ))}
           </div>
         ))}
-      </dl>
+      </div>
     </Section>
   );
 }

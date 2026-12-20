@@ -1,17 +1,58 @@
 /*
  * 색 테마. 위계는 Section 이, 색은 여기서 정합니다.
- * spring(기본) '봄날 대례청': 4월 오후 야외 마당의 밝은 빛.
- *   흰 바탕, 하늘빛·꽃빛 옅은 띠, 전통 혼례의 청홍(청실홍실)을 포인트로.
- *   홍은 주 포인트(날짜·아이콘), 청은 신랑 측 / 홍은 신부 측 표시에만 씁니다.
- * 글씨 대비는 모든 바탕에서 4.5:1 이상 (보조 글씨 #565c64 도 6:1)
+ * paper(기본) '종이 질감 클래식': 결이 보이는 밝은 종이 바탕, 먹색 글씨, 부드러운 명조 제목.
+ *   색은 거의 쓰지 않고, 일요일과 식 날 표시에만 옅은 연지빛을 씁니다.
+ *   글자 크기 차이는 작게(본문 16, 제목 20), 구역 사이는 넓게(120px) 둡니다.
+ * 글씨 대비는 모든 바탕에서 4.5:1 이상
  * 휴대폰이 다크 모드여도 밝은 청첩장으로 보이도록 자동 다크 모드는 두지 않습니다.
  */
 .page {
+  --theme-bg-default: #f7f6f3;
+  --theme-bg-band: #f7f6f3;
+  --theme-bg-blossom: #f6d9d3;
+  --theme-bg-tone: #e9e6e1;
+  --theme-surface: #ffffff;
+  --theme-text-body: #333131;
+  --theme-text-heading: #2b2929;
+  --theme-text-secondary: #67635e;
+  --theme-text-muted: #6f6b65;
+  --theme-accent: #9c5560;
+  --theme-groom: #c9c4bc;
+  --theme-bride: #d9b3b0;
+  --theme-sunday: #9c5560;
+  --theme-line: #e2ded8;
+  --theme-line-blossom: #e2ded8;
+  --theme-border: #dcd8d1;
+  --theme-font-serif: 'Gowun Batang', 'AppleMyungjo', 'Nanum Myeongjo', serif;
+  --theme-font-en: 'Cormorant Garamond', 'Times New Roman', serif;
+  /* 예전 이름 (공유·사진 자리가 씁니다) */
+  --theme-bg-primary: var(--theme-surface);
+  --theme-bg-secondary: var(--theme-surface);
+
+  position: relative;
+  max-width: var(--layout-max-width);
+  min-height: 100dvh;
+  margin-inline: auto;
+  overflow-x: clip;
+  /* 종이 결: 아주 옅은 잡티 무늬를 바탕색 위에 겹칩니다 */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.42 0 0 0 0 0.38 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--theme-bg-default);
+  color: var(--theme-text-body);
+  color-scheme: light;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* 직전 디자인 '봄날 대례청': 흰 바탕 + 청홍 */
+.page[data-theme='spring'] {
   --theme-bg-default: #fdfdfb;
   --theme-bg-band: #edf3f7;
   --theme-bg-blossom: #fcefec;
   --theme-bg-tone: #e3e9ee;
-  --theme-surface: #ffffff;
   --theme-text-body: #24272c;
   --theme-text-heading: #24272c;
   --theme-text-secondary: #565c64;
@@ -19,24 +60,9 @@
   --theme-accent: #bf3a2b;
   --theme-groom: #2c5a92;
   --theme-bride: #bf3a2b;
+  --theme-sunday: #bf3a2b;
   --theme-line: #e3e7eb;
   --theme-line-blossom: #f1d9d4;
-  /* 예전 이름 (공유·사진 자리가 씁니다) */
-  --theme-bg-primary: var(--theme-bg-band);
-  --theme-bg-secondary: var(--theme-bg-band);
-
-  position: relative;
-  max-width: var(--layout-max-width);
-  min-height: 100dvh;
-  margin-inline: auto;
-  overflow-x: clip;
-  background: var(--theme-bg-default);
-  color: var(--theme-text-body);
-  color-scheme: light;
-  font-size: 17px;
-  font-weight: 300;
-  line-height: 1.6;
-  word-break: keep-all;
 }
 
 /* 예전 디자인 색: 오프화이트 바탕 + 황토빛 주황 */
@@ -83,18 +109,18 @@
 
 /* 제목 아래 내용과의 간격 */
 .block {
-  margin-top: 40px;
+  margin-top: 36px;
 }
 
 .footer {
-  padding: 56px 24px calc(80px + env(safe-area-inset-bottom));
-  text-align: center;
+  padding: 40px 24px calc(72px + env(safe-area-inset-bottom));
 }
 
 .footerNames {
-  font-size: 21px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-family: var(--theme-font-serif);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
 }
 
 .footerDate {

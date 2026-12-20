@@ -64,10 +64,10 @@ export interface CeremonyStep {
   desc: string;
 }
 
-export type ThemeName = 'spring' | 'warm' | 'rose' | 'classic' | 'modern';
+export type ThemeName = 'paper' | 'spring' | 'warm' | 'rose' | 'classic' | 'modern';
 
 export interface WeddingConfig {
-  /** 색 테마. spring 이 기본(흰 바탕 + 청홍 포인트), warm 은 예전 오프화이트 + 황토빛 주황, 나머지는 참고 레포의 3가지 색 */
+  /** 색 테마. paper 가 기본(종이 질감 클래식), spring 은 직전 흰 바탕 + 청홍, warm 은 예전 오프화이트 + 황토빛 주황, 나머지는 참고 레포의 3가지 색 */
   theme: ThemeName;
   groom: Person;
   bride: Person;

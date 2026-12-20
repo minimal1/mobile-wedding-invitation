@@ -1,7 +1,46 @@
-/* 사진은 화면 폭 그대로 3:4, 글씨를 올리지 않아 밝게 보입니다 */
+.cover {
+  padding: 64px 0 24px;
+}
+
+/* 신랑 / 신부: 작은 '신랑' 위에 이름, 가운데 사선 */
+.names {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 28px;
+  font-family: var(--theme-font-serif);
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--theme-text-heading);
+}
+
+.person {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+
+  & small {
+    font-family: 'Pretendard Variable', Pretendard, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--theme-text-muted);
+  }
+}
+
+.slash {
+  width: 1px;
+  height: 26px;
+  margin-bottom: 2px;
+  background: var(--theme-text-secondary);
+  rotate: 35deg;
+}
+
+/* 사진은 좌우 여백을 두고, 모서리는 둥글리지 않습니다 */
 .photoWrap {
-  aspect-ratio: 3 / 4;
-  max-height: 78svh;
+  margin: 48px 40px 0;
+  aspect-ratio: 9 / 10;
   overflow: hidden;
   background: var(--theme-bg-tone);
 }
@@ -10,36 +49,28 @@
   object-position: 50% 30%;
 }
 
-.text {
-  padding: 40px 24px 24px;
-  text-align: center;
-}
-
-.title {
-  font-size: 32px;
-  line-height: 1.25;
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  color: var(--theme-text-heading);
-}
-
 .when {
-  margin-top: 18px;
-  font-size: 18px;
-  font-weight: 500;
+  margin-top: 36px;
+  font-family: var(--theme-font-serif);
+  font-size: 17px;
+  letter-spacing: 0.02em;
 }
 
 .where {
-  margin-top: 2px;
-  font-size: 17px;
-  font-weight: 400;
-  color: var(--theme-text-secondary);
+  margin-top: 6px;
+  font-family: var(--theme-font-serif);
+  font-size: 16px;
 }
 
-/* 처음 열 때 한 번만 사진이 밝아집니다 */
+.address {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--theme-text-muted);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .photo {
-    animation: photo-in 0.8s ease-out both;
+    animation: photo-in 0.9s ease-out both;
   }
 }
 
