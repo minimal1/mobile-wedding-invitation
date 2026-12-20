@@ -21,7 +21,7 @@ React 19 + Vite 8 + TypeScript 7 + FSD 로 다시 만든 정적 사이트입니�
 - 카카오톡 미리보기 제목/설명: `index.html` 의 `<title>`, `og:*` / 이미지: `public/og.png` (1200×630)
   - `og:image`, `og:url` 은 배포 주소(https://minimal1.github.io/mobile-wedding-invitation/) 기준 전체 주소로 적어야 미리보기에 뜹니다
 - 사진: `photos-original/` 에 원본을 넣고 `npm run photos` (대표 사진은 파일 이름을 `main` 으로 시작)
-- 갤러리 사진은 구글 드라이브 '모청사진' 폴더에서 매일 자동으로 가져와요 (설정: [docs/drive-photo-sync.md](docs/drive-photo-sync.md)). 순서는 `src/entities/photo/config/gallery-order.ts`
+- 갤러리 사진은 구글 드라이브 '모청사진' 폴더에서 매일 자동으로 가져와요 (설정: [docs/drive-photo-sync.md](docs/drive-photo-sync.md)). 표지와 갤러리 순서는 그 폴더의 `order.json` 으로 정해요
 
 ## 명령어
 ```bash
