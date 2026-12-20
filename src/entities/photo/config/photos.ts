@@ -3,9 +3,11 @@ import type { Photo } from '../model/types';
 /**
  * 📷 사진 넣는 방법
  * 1) 원본을 photos-original/ 에 넣고 (대표 사진은 파일 이름을 main 으로 시작)
- * 2) `npm run photos` 실행 → src/entities/photo/config/files/ 에 최적화본 생성
- * 파일 이름 순서대로 갤러리에 나옵니다. 사진이 없으면 플레이스홀더가 보입니다.
+ * 2) `npm run photos` 실행 → src/entities/photo/config/files/ 에 최적화본 생성 (원본 파일 이름 유지)
+ * 3) 갤러리 순서는 ./gallery-order.ts 에 파일 이름으로 적습니다.
+ *    거기 없는 사진은 맨 뒤에 파일 이름 순으로 붙습니다. 사진이 없으면 플레이스홀더가 보입니다.
  */
+import { galleryOrder } from './gallery-order';
 const fulls = import.meta.glob<string>('/src/entities/photo/config/files/full/*.{jpg,jpeg,png,webp,avif}', {
   eager: true,
   import: 'default',
@@ -25,8 +27,13 @@ const covers = import.meta.glob<string>('/src/entities/photo/config/files/cover.
 const baseName = (path: string) => path.split('/').pop()!.replace(/\.\w+$/, '');
 const thumbByName = new Map(Object.entries(thumbs).map(([p, url]) => [baseName(p), url]));
 
+const rank = (id: string) => {
+  const i = galleryOrder.findIndex((n) => baseName(n) === id);
+  return i === -1 ? Number.MAX_SAFE_INTEGER : i;
+};
+
 const real: Photo[] = Object.entries(fulls)
-  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+  .sort(([a], [b]) => rank(baseName(a)) - rank(baseName(b)) || a.localeCompare(b, undefined, { numeric: true }))
   .map(([path, full], i) => {
     const id = baseName(path);
     return { id, full, thumb: thumbByName.get(id) ?? full, label: `사진 ${i + 1}` };

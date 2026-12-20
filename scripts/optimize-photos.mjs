@@ -2,8 +2,9 @@
  * 사진 최적화 (mobile-wedding-card-skill 의 optimize_images.js 를 React 프로젝트용으로)
  * photos-original/ 의 원본 → src/entities/photo/config/files/
  *   cover.webp : 파일 이름이 main 으로 시작하는 사진 (긴 변 1600px)
- *   full/      : 긴 변 1600px, WebP q80  (크게 보기용)
+ *   full/      : 긴 변 1600px, WebP q80  (크게 보기용). 파일 이름은 원본 이름 그대로 (확장자만 .webp)
  *   thumb/     : 800×1000 (4:5) 크롭, WebP q75 (갤러리 사진 띠용)
+ * 갤러리 순서는 src/entities/photo/config/gallery-order.ts 에서 파일 이름으로 정합니다.
  * 사용: npm run photos
  */
 import { mkdir, readdir, rm } from 'node:fs/promises';
@@ -29,6 +30,7 @@ for (const dir of ['full', 'thumb']) {
 
 const fit = (input) => input.clone().resize(1600, 1600, { fit: 'inside', withoutEnlargement: true });
 let i = 0;
+const used = new Set();
 for (const f of files) {
   const input = sharp(path.join(SRC, f)).rotate(); // EXIF 회전 반영
   if (/^main/i.test(f)) {
@@ -37,7 +39,10 @@ for (const f of files) {
     continue;
   }
   i += 1;
-  const name = String(i).padStart(3, '0');
+  // 원본 파일 이름을 그대로 써서 순서 파일(gallery-order.ts)과 맞춥니다
+  const name = path.parse(f).name;
+  if (used.has(name)) throw new Error(`같은 이름의 사진이 둘 있어요: ${name}`);
+  used.add(name);
   await fit(input).webp({ quality: 80 }).toFile(path.join(OUT, 'full', `${name}.webp`));
   await input.clone().resize(800, 1000, { fit: 'cover', position: 'attention' }).webp({ quality: 75 }).toFile(path.join(OUT, 'thumb', `${name}.webp`));
   console.log(`✓ ${f} → ${name}.webp`);
