@@ -67,20 +67,22 @@ export function Location() {
       </div>
 
       <dl className={styles.how}>
-        {transport.map((t) => {
-          const [first, ...more] = t.lines;
-          return (
-            <div key={t.title}>
-              <dt>{t.title}</dt>
-              <dd>
-                {first}
-                {more.map((l) => (
-                  <small key={l}>{l}</small>
-                ))}
-              </dd>
-            </div>
-          );
-        })}
+        {transport.map((t) => (
+          <div key={t.title}>
+            <dt>{t.title}</dt>
+            <dd>
+              {t.lines.map((l) => (
+                <span key={l.text} className={styles.line}>
+                  {l.text}
+                  {l.sub && <span className={styles.sub}>{l.sub}</span>}
+                </span>
+              ))}
+              {t.notes?.map((n) => (
+                <small key={n}>{n}</small>
+              ))}
+            </dd>
+          </div>
+        ))}
       </dl>
     </Section>
   );

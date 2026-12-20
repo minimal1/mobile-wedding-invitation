@@ -33,10 +33,20 @@ export interface RouteStop {
   note: string;
 }
 
+export interface TransportLine {
+  /** 본문 글씨로 보이는 핵심 정보. 예: 6호선 고려대역 3번 출구 */
+  text: string;
+  /** 같은 줄 뒤에 작게 붙는 보조 정보. 예: 도보 약 5분 */
+  sub?: string;
+}
+
 export interface Transport {
   /** 예: 지하철, 버스, 자가용 */
   title: string;
-  lines: string[];
+  /** 줄마다 본문 글씨로 보입니다 (역·정류장·노선처럼 나란히 놓이는 정보) */
+  lines: TransportLine[];
+  /** 아래에 흐린 설명 글씨로 붙는 참고 문구. 예: 운행 시간 */
+  notes?: string[];
 }
 
 export interface Account {
