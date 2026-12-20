@@ -1,6 +1,6 @@
 import { mapLinks, weddingConfig, type Venue } from '@/entities/wedding';
 import { copyText } from '@/shared/lib';
-import { Section } from '@/shared/ui';
+import { Icon, Section } from '@/shared/ui';
 import styles from './Location.module.css';
 
 /** 역 ─ 예식장 ─ 역 을 굵은 선 하나로 그린 약도 */
@@ -45,18 +45,23 @@ export function Location() {
   return (
     <Section eyebrow="오시는 길" title={title} sub={venue.address}>
       <p className={styles.tel}>
-        <a href={`tel:${venue.tel}`}>예식장 {venue.tel}</a>
+        <a href={`tel:${venue.tel}`}>
+          <Icon name="phone" size={16} />
+          예식장 {venue.tel}
+        </a>
       </p>
 
       {venue.routeMap && <RouteMap route={venue.routeMap} />}
 
       <div className={styles.buttons}>
         <button type="button" onClick={() => copyText(venue.address, '주소가 복사되었습니다')}>
+          <Icon name="copy" />
           주소 복사
         </button>
         {mapLinks(venue).map((m) => (
           <a key={m.key} href={m.href} target="_blank" rel="noreferrer">
             {m.label}
+            <Icon name="external" size={16} />
           </a>
         ))}
       </div>

@@ -38,19 +38,36 @@
   }
 }
 
+/* 오른쪽 '계좌 보기' + 원 안의 화살표: 눌러서 펼친다는 표시 */
+.open {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.openLabel {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--theme-text-secondary, #666);
+}
+
+.group[open] .openLabel {
+  display: none;
+}
+
 .chevron {
-  width: 10px;
-  height: 10px;
-  border-right: 2.5px solid var(--theme-text-secondary, currentColor);
-  border-bottom: 2.5px solid var(--theme-text-secondary, currentColor);
-  translate: 0 -3px;
-  rotate: 45deg;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--theme-tap-line, currentColor);
+  border-radius: 50%;
+  color: var(--theme-accent, currentColor);
   transition: rotate 0.2s;
 }
 
 .group[open] .chevron {
-  rotate: 225deg;
-  translate: 0 3px;
+  rotate: 180deg;
 }
 
 .items {
@@ -87,14 +104,21 @@
 
 .copy {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   min-height: 40px;
-  padding: 0 16px;
-  border: 0;
+  padding: 0 14px;
+  border: 2px solid var(--theme-tap-line, currentColor);
   border-radius: 999px;
-  background: var(--theme-bg-band, #f0f0f0);
+  background: transparent;
   color: inherit;
   font: inherit;
   font-size: 14px;
-  font-weight: 400;
+  font-weight: 500;
   cursor: pointer;
+
+  & svg {
+    color: var(--theme-accent, currentColor);
+  }
 }

@@ -6,16 +6,23 @@
 }
 
 .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-height: 48px;
   padding: 0 22px;
-  border: 0;
+  border: 2px solid var(--theme-tap-line, currentColor);
   border-radius: 999px;
-  background: var(--theme-bg-band, #f0f0f0);
+  background: var(--theme-bg-default, #fff);
   color: var(--theme-text-body, #1a1a1a);
   font: inherit;
   font-size: 15px;
   font-weight: 400;
   cursor: pointer;
+
+  & svg {
+    color: var(--theme-accent, currentColor);
+  }
 
   &[data-kakao] {
     border-color: #fee500;
