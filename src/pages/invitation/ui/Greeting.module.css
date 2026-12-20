@@ -10,6 +10,47 @@
   color: var(--theme-text-body);
 }
 
+/* 인사말 위 시 한 대목: 먹색보다 한 톤 옅게, 명조로 */
+.poem {
+  margin: 36px 0 0;
+}
+
+.verse {
+  margin: 0;
+  font-family: var(--theme-font-serif);
+  font-size: 15px;
+  line-height: 2;
+  color: var(--theme-text-secondary);
+
+  & p + p {
+    margin-top: 20px;
+  }
+}
+
+.credit {
+  margin-top: 20px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--theme-text-muted);
+}
+
+/* 시와 인사말 사이에도 같은 짧은 선 */
+.poem + .body {
+  padding-top: 36px;
+  border-top: 0;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 40px;
+    margin-left: -20px;
+    border-top: 1px solid var(--theme-border);
+  }
+}
+
 /* 인사말과 혼주 사이 짧은 선 하나 */
 .rule {
   width: 40px;

@@ -64,6 +64,14 @@ export interface CeremonyStep {
   desc: string;
 }
 
+export interface Poem {
+  /** 시 제목 (낫표 없이) */
+  title: string;
+  /** 시인 이름 */
+  author: string;
+  lines: string[];
+}
+
 export type ThemeName = 'paper' | 'spring' | 'warm' | 'rose' | 'classic' | 'modern';
 
 export interface WeddingConfig {
@@ -81,6 +89,11 @@ export interface WeddingConfig {
   greetingSub: string[];
   /** 친구용 인사말 본문 */
   greeting: string[];
+  /**
+   * 인사말 위에 싣는 시 한 대목. lines 가 비어 있으면 아무것도 그리지 않습니다.
+   * lines 는 한 줄에 한 항목이고, 빈 문자열('')을 넣으면 연이 바뀝니다.
+   */
+  poem: Poem;
   /** 혼례 순서 (홀기). 비우면 식순 구역을 숨깁니다 */
   ceremony: CeremonyStep[];
   accounts: { groom: Account[]; bride: Account[] };
