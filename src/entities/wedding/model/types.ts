@@ -64,10 +64,10 @@ export interface CeremonyStep {
   desc: string;
 }
 
-export type ThemeName = 'warm' | 'rose' | 'classic' | 'modern';
+export type ThemeName = 'spring' | 'warm' | 'rose' | 'classic' | 'modern';
 
 export interface WeddingConfig {
-  /** 친구용 색 테마. warm 이 기본(오프화이트 + 황토빛 주황), 나머지는 참고 레포의 3가지 색 */
+  /** 색 테마. spring 이 기본(흰 바탕 + 청홍 포인트), warm 은 예전 오프화이트 + 황토빛 주황, 나머지는 참고 레포의 3가지 색 */
   theme: ThemeName;
   groom: Person;
   bride: Person;

@@ -20,7 +20,7 @@ export function AccountList({ accounts }: Props) {
   return (
     <div className={styles.list}>
       {groups.map((g) => (
-        <details key={g.key} name="accounts" className={styles.group}>
+        <details key={g.key} name="accounts" className={styles.group} data-side={g.key}>
           <summary className={styles.summary}>
             {g.title}
             <span className={styles.open}>

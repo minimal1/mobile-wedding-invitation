@@ -1,19 +1,47 @@
-.count {
+.section {
+  padding-block: 88px;
+}
+
+.date {
   display: grid;
-  justify-items: center;
-  margin-top: 64px;
+}
+
+/* 날짜 숫자: 화면 폭을 거의 채우는 홍색 숫자 */
+.big {
+  font-size: clamp(96px, 34vw, 140px);
+  line-height: 0.9;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--theme-accent);
+}
+
+.when {
+  margin-top: 18px;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: var(--theme-text-heading);
+}
+
+.where {
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--theme-text-secondary);
+}
+
+.count {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px solid var(--theme-line-blossom);
+  font-size: 17px;
+  font-weight: 400;
 
   & b {
-    font-size: 72px;
-    line-height: 1;
-    font-weight: 700;
-    letter-spacing: -0.04em;
+    font-weight: 650;
+    color: var(--theme-accent);
     font-variant-numeric: tabular-nums;
-  }
-  & span {
-    margin-top: 10px;
-    font-size: 15px;
-    font-weight: 400;
-    color: var(--theme-on-deep-sub);
   }
 }

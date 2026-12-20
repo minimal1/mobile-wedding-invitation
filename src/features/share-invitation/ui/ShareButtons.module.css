@@ -1,7 +1,6 @@
 .row {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 10px;
 }
 
@@ -13,11 +12,11 @@
   padding: 0 22px;
   border: 0;
   border-radius: 999px;
-  background: var(--theme-bg-band, #f0f0f0);
+  background: var(--theme-surface, #fff);
   color: var(--theme-text-body, #1a1a1a);
   font: inherit;
-  font-size: 15px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 500;
   cursor: pointer;
 
   & svg {

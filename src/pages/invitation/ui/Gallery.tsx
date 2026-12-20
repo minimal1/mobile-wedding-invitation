@@ -15,7 +15,7 @@ export function Gallery() {
   };
 
   return (
-    <Section eyebrow="갤러리" title="우리의 시간" tone="band" className={styles.section}>
+    <Section title="우리의 시간" tone="band" className={styles.section}>
       <ul
         ref={stripRef}
         className={styles.strip}
@@ -40,10 +40,10 @@ export function Gallery() {
       <p className={styles.hint}>옆으로 넘기고, 누르면 크게 볼 수 있어요</p>
       <div className={styles.nav}>
         <button type="button" onClick={() => step(-1)} aria-label="이전 사진">
-          ‹
+          <Icon name="left" size={22} />
         </button>
         <button type="button" onClick={() => step(1)} aria-label="다음 사진">
-          ›
+          <Icon name="right" size={22} />
         </button>
       </div>
       <Lightbox photos={galleryPhotos} index={open} onClose={() => setOpen(null)} />
