@@ -4,10 +4,11 @@ import type { Photo } from '../model/types';
  * 📷 사진 넣는 방법
  * 1) 원본을 photos-original/ 에 넣고 (대표 사진은 파일 이름을 main 으로 시작)
  * 2) `npm run photos` 실행 → src/entities/photo/config/files/ 에 최적화본 생성 (원본 파일 이름 유지)
- * 3) 갤러리 순서는 ./gallery-order.ts 에 파일 이름으로 적습니다.
- *    거기 없는 사진은 맨 뒤에 파일 이름 순으로 붙습니다. 사진이 없으면 플레이스홀더가 보입니다.
+ * 배포 때는 구글 드라이브 '모청사진' 폴더에서 사진을 가져오고, 폴더의 order.json 으로
+ * 표지와 갤러리 순서를 정합니다 (docs/drive-photo-sync.md). 그 순서가 ./drive-order.ts 에 들어와요.
+ * 순서에 없는 사진은 맨 뒤에 파일 이름 순으로 붙습니다. 사진이 없으면 플레이스홀더가 보입니다.
  */
-import { galleryOrder } from './gallery-order';
+import { galleryOrder } from './drive-order';
 const fulls = import.meta.glob<string>('/src/entities/photo/config/files/full/*.{jpg,jpeg,png,webp,avif}', {
   eager: true,
   import: 'default',

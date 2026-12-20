@@ -4,7 +4,7 @@
  *   cover.webp : 파일 이름이 main 으로 시작하는 사진 (긴 변 1600px)
  *   full/      : 긴 변 1600px, WebP q80  (크게 보기용). 파일 이름은 원본 이름 그대로 (확장자만 .webp)
  *   thumb/     : 800×1000 (4:5) 크롭, WebP q75 (갤러리 사진 띠용)
- * 갤러리 순서는 src/entities/photo/config/gallery-order.ts 에서 파일 이름으로 정합니다.
+ * 갤러리 순서는 src/entities/photo/config/drive-order.ts (드라이브 order.json 에서 생성) 의 파일 이름으로 정합니다.
  * 사용: npm run photos
  */
 import { mkdir, readdir, rm } from 'node:fs/promises';
@@ -39,7 +39,7 @@ for (const f of files) {
     continue;
   }
   i += 1;
-  // 원본 파일 이름을 그대로 써서 순서 파일(gallery-order.ts)과 맞춥니다
+  // 원본 파일 이름을 그대로 써서 순서 파일(drive-order.ts)과 맞춥니다
   const name = path.parse(f).name;
   if (used.has(name)) throw new Error(`같은 이름의 사진이 둘 있어요: ${name}`);
   used.add(name);
