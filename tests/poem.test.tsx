@@ -25,4 +25,10 @@ describe('시 자리', () => {
     expect(container.querySelectorAll('blockquote p').length).toBe(2);
     expect(screen.getByText('시인, 「제목」 중에서')).toBeTruthy();
   });
+
+  it('시인 이름이 비어 있으면 출처 줄을 숨긴다', () => {
+    const { container } = render(<PoemBlock poem={{ title: '', author: '', lines: ['한 줄'] }} />);
+    expect(container.querySelector('figcaption')).toBeNull();
+    expect(screen.getByText('한 줄')).toBeTruthy();
+  });
 });

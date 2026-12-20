@@ -46,9 +46,11 @@ export function PoemBlock({ poem }: { poem: Poem }) {
           </p>
         ))}
       </blockquote>
-      <figcaption className={styles.credit}>
-        {poem.author}, 「{poem.title}」 중에서
-      </figcaption>
+      {poem.author && (
+        <figcaption className={styles.credit}>
+          {poem.title ? `${poem.author}, 「${poem.title}」 중에서` : poem.author}
+        </figcaption>
+      )}
     </figure>
   );
 }

@@ -65,9 +65,9 @@ export interface CeremonyStep {
 }
 
 export interface Poem {
-  /** 시 제목 (낫표 없이) */
+  /** 시 제목 (낫표 없이). 비워 두면 출처 줄에 시인 이름만 나옵니다 */
   title: string;
-  /** 시인 이름 */
+  /** 시인 이름. 비워 두면 출처 줄을 숨깁니다 */
   author: string;
   lines: string[];
 }
