@@ -1,6 +1,6 @@
 import { mapLinks, weddingConfig, type Venue } from '@/entities/wedding';
 import { copyText } from '@/shared/lib';
-import { Icon } from '@/shared/ui';
+import { Icon, Section } from '@/shared/ui';
 import styles from './Location.module.css';
 
 /** 역 ─ 예식장 ─ 역 을 굵은 선 하나로 그린 약도 */
@@ -36,12 +36,12 @@ function RouteMap({ route }: { route: NonNullable<Venue['routeMap']> }) {
   );
 }
 
-/** 시트 '오시는 길': 예식장 이름·주소 + 선 약도 + 지도 앱 버튼 + 교통편 목록 */
+/** 5. 오시는 길: 예식장 이름·주소 + 선 약도 + 지도 앱 버튼 + 교통편 목록 */
 export function Location() {
   const { venue, transport } = weddingConfig;
 
   return (
-    <div>
+    <Section title="오시는 길">
       <div className={styles.venue}>
         <p className={styles.venueName}>{venue.name}</p>
         <p className={styles.address}>{venue.address}</p>
@@ -84,6 +84,6 @@ export function Location() {
           </div>
         ))}
       </dl>
-    </div>
+    </Section>
   );
 }

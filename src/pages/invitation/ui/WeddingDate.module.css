@@ -1,0 +1,46 @@
+/* 달력: 표 한 장, 선 없이 날짜만. 일요일은 홍색, 식 날은 홍색 동그라미 */
+.calendar {
+  width: 100%;
+  max-width: 340px;
+  margin: 36px auto 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+
+  & th {
+    padding-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--theme-text-secondary);
+  }
+  & td {
+    height: 44px;
+    font-size: 16px;
+    font-weight: 400;
+  }
+  & [data-sun] {
+    color: var(--theme-accent);
+  }
+}
+
+.day {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--theme-accent);
+  color: #fff;
+  font-weight: 650;
+}
+
+.count {
+  margin-top: 28px;
+  font-size: 17px;
+  font-weight: 400;
+
+  & b {
+    font-weight: 650;
+    color: var(--theme-accent);
+  }
+}

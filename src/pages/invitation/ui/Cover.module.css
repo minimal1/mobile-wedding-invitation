@@ -1,0 +1,50 @@
+/* 사진은 화면 폭 그대로 3:4, 글씨를 올리지 않아 밝게 보입니다 */
+.photoWrap {
+  aspect-ratio: 3 / 4;
+  max-height: 78svh;
+  overflow: hidden;
+  background: var(--theme-bg-tone);
+}
+
+.photo {
+  object-position: 50% 30%;
+}
+
+.text {
+  padding: 40px 24px 24px;
+  text-align: center;
+}
+
+.title {
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: var(--theme-text-heading);
+}
+
+.when {
+  margin-top: 18px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.where {
+  margin-top: 2px;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--theme-text-secondary);
+}
+
+/* 처음 열 때 한 번만 사진이 밝아집니다 */
+@media (prefers-reduced-motion: no-preference) {
+  .photo {
+    animation: photo-in 0.8s ease-out both;
+  }
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+  }
+}

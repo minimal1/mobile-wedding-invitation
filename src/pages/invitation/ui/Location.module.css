@@ -1,5 +1,5 @@
 .venue {
-  margin-top: 4px;
+  margin-top: 28px;
 }
 
 .venueName {
@@ -40,7 +40,7 @@
   display: block;
   width: 100%;
   height: auto;
-  margin: 40px 0 32px;
+  margin: 48px 0 36px;
   overflow: visible;
   color: var(--theme-text-body);
 
@@ -106,8 +106,12 @@
 /* 교통편: 카드 대신 왼쪽 항목 이름 + 오른쪽 내용의 두 줄짜리 목록 */
 .how {
   display: grid;
-  gap: 28px;
+  gap: 24px;
   margin-top: 40px;
+  padding: 24px 20px;
+  border-radius: 14px;
+  background: var(--theme-bg-band);
+  text-align: left;
 
   & > div {
     display: grid;

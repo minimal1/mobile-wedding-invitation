@@ -1,0 +1,22 @@
+.section {
+  padding: 72px 24px;
+  text-align: center;
+}
+
+/* 위계: 제목 26 > 보조 17 > 본문 17 */
+.title {
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--theme-text-heading);
+}
+
+.sub {
+  margin-top: 10px;
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--theme-text-secondary);
+}

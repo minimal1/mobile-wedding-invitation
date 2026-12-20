@@ -1,13 +1,9 @@
-.sub {
-  margin-top: 4px;
-  font-size: 16px;
-  color: var(--theme-text-secondary);
-}
-
-/* 번호 원을 3px 세로선으로 이은 순서 목록 */
+/* 번호 원을 3px 세로선으로 이은 순서 목록 (목록만 왼쪽 정렬) */
 .steps {
-  margin-top: 24px;
+  max-width: 340px;
+  margin: 36px auto 0;
   list-style: none;
+  text-align: left;
 
   & > li {
     position: relative;

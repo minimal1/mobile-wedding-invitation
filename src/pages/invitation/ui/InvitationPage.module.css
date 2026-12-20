@@ -39,11 +39,6 @@
   word-break: keep-all;
 }
 
-/* 시트가 열려 있는 동안 뒤 화면은 움직이지 않게 */
-:global(html:has(dialog[open])) {
-  overflow: hidden;
-}
-
 /* 예전 디자인 색: 오프화이트 바탕 + 황토빛 주황 */
 .page[data-theme='warm'] {
   --theme-bg-default: #f6f4ef;
@@ -86,175 +81,26 @@
   --theme-bride: #333;
 }
 
-/*
- * 한 장 카드: 화면 높이만큼 사진(남는 높이) → 이름·일시·장소·혼주 → 펼쳐 보기 버튼.
- * 작은 휴대폰에서는 사진이 줄어들고, 그래도 넘치면 자연스럽게 스크롤됩니다.
- */
-.card {
-  display: flex;
-  flex-direction: column;
-  min-height: 100svh;
+/* 제목 아래 내용과의 간격 */
+.block {
+  margin-top: 40px;
 }
 
-.photo {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 240px;
-  overflow: hidden;
-  background: var(--theme-bg-tone);
-
-  & > :first-child {
-    position: absolute;
-    inset: 0;
-    object-position: 50% 28%;
-  }
+.footer {
+  padding: 56px 24px calc(80px + env(safe-area-inset-bottom));
+  text-align: center;
 }
 
-/* 사진 오른쪽 위 공유 버튼 (밝은 원) */
-.share {
-  position: absolute;
-  top: calc(env(safe-area-inset-top) + 14px);
-  right: 14px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.92);
-  color: var(--theme-text-body);
-  cursor: pointer;
+.footerNames {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-.info {
-  padding: 24px 22px 0;
-}
-
-.names {
-  font-size: 32px;
-  line-height: 1.15;
-  font-weight: 650;
-  letter-spacing: -0.035em;
-  color: var(--theme-text-heading);
-}
-
-/* 이 화면에서 가장 크게 보이는 한 가지: 홍색 날짜 숫자 */
-.when {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 16px;
-
-  & b {
-    font-size: 52px;
-    line-height: 1;
-    font-weight: 700;
-    letter-spacing: -0.05em;
-    font-variant-numeric: tabular-nums;
-    color: var(--theme-accent);
-  }
-  & span {
-    font-size: 16px;
-    line-height: 1.4;
-    font-weight: 500;
-  }
-}
-
-.venue {
-  margin-top: 6px;
-  font-size: 17px;
-  font-weight: 400;
-  color: var(--theme-text-secondary);
-}
-
-/* 혼주: 청(신랑)·홍(신부) 짧은 막대 + 이름 */
-.parents {
-  display: grid;
-  gap: 2px;
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 2px solid var(--theme-line);
-}
-
-.parentsRow {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  font-size: 15px;
-  font-weight: 400;
-  color: var(--theme-text-secondary);
-
-  &::before {
-    content: '';
-    width: 4px;
-    height: 14px;
-    margin-right: 8px;
-    border-radius: 2px;
-    background: var(--theme-groom);
-  }
-  &[data-side='bride']::before {
-    background: var(--theme-bride);
-  }
-  & b {
-    margin-left: 6px;
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--theme-text-body);
-  }
-}
-
-.relation {
-  margin-left: 0.25em;
-}
-
-/* 펼쳐 보기 버튼 다섯 개: 아이콘(홍) + 이름 */
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 6px;
-  padding: 18px 12px calc(16px + env(safe-area-inset-bottom));
-
-  & button {
-    display: grid;
-    justify-items: center;
-    align-content: center;
-    gap: 4px;
-    min-height: 68px;
-    padding: 8px 2px;
-    border: 0;
-    border-radius: 14px;
-    background: var(--theme-bg-band);
-    color: var(--theme-text-body);
-    font: inherit;
-    font-size: 13px;
-    line-height: 1.25;
-    font-weight: 600;
-    word-break: keep-all;
-    cursor: pointer;
-
-    & svg {
-      color: var(--theme-accent);
-    }
-  }
-  & button[aria-expanded='true'] {
-    background: var(--theme-text-body);
-    color: var(--theme-bg-default);
-
-    & svg {
-      color: currentColor;
-    }
-  }
-}
-
-/* 시트 안 보조 문구와 내용 간격 */
-.sheetSub {
+.footerDate {
   margin-top: 4px;
-  font-size: 16px;
-  color: var(--theme-text-secondary);
-}
-
-.sheetBlock {
-  margin-top: 24px;
+  font-size: 15px;
+  color: var(--theme-text-muted);
 }
 
 /* 누르면 살짝 눌리는 느낌 (누른 것에만 반응) */

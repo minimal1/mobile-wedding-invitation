@@ -1,6 +1,7 @@
 .row {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -12,7 +13,7 @@
   padding: 0 22px;
   border: 0;
   border-radius: 999px;
-  background: var(--theme-surface, #fff);
+  background: var(--theme-bg-band, #f0f0f0);
   color: var(--theme-text-body, #1a1a1a);
   font: inherit;
   font-size: 16px;
