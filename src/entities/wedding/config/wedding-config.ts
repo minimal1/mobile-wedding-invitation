@@ -65,8 +65,9 @@ export const weddingConfig: WeddingConfig = {
   ],
 
   // 인사말은 아직 예시 문구예요
-  greetingTitle: ['함께 걷는', '첫걸음에'],
-  greetingSub: ['전통 혼례로 올리는 저희의 시작을', '가까이서 지켜봐 주세요.'],
+  // 인사말 첫 문장. 둘 다 비우면 첫 문장 없이 본문부터 보여요
+  greetingTitle: [],
+  greetingSub: [],
   greeting: [
     '서로 다른 길을 걸어온 두 사람이',
     '이제 같은 길을 함께 걷고자 합니다.',

@@ -13,7 +13,7 @@ React 19 + Vite 8 + TypeScript 7 + FSD 로 다시 만든 정적 사이트입니�
 ## 정보 바꾸기
 - 모든 정보: `src/entities/wedding/config/wedding-config.ts` (현재 플레이스홀더)
   - `theme`: `'paper'`(기본, 종이 질감 클래식) `| 'spring'`(흰 바탕 + 청홍) `| 'warm'`(예전 오프화이트 + 황토빛 주황) `| 'rose' | 'classic' | 'modern'` (구성은 같고 색만 바뀜)
-  - `greetingTitle` / `greetingSub` / `greeting`: 인사말 구역의 큰 제목 / 보조 문구 / 본문
+  - `greetingTitle` / `greetingSub` / `greeting`: 인사말 첫 문장(앞부분) / 첫 문장(뒷부분) / 본문. 앞의 둘을 비우면 첫 문장 없이 본문부터 보입니다
   - `poem`: 인사말 위에 싣는 짧은 시. `lines` 에 한 줄씩 넣고, 연을 바꿀 때는 `''` 한 항목을 넣습니다. 비워 두면 시 자리가 숨겨지고, `author` 를 채우면 출처 줄이 붙습니다
   - `ceremony`: 식순 (단계 이름과 한 줄 설명, 비우면 식순 구역 숨김)
   - `venue.routeMap`: 오시는 길 선 약도의 양쪽 역과 소요 시간 (비우면 약도 숨김)
