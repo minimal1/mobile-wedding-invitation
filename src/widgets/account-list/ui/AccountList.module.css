@@ -7,7 +7,6 @@
 
 .group {
   overflow: hidden;
-  border: 1px solid var(--theme-border, #e5e5e5);
   border-radius: 12px;
   background: var(--theme-surface, #fff);
 
@@ -127,9 +126,9 @@
   min-height: 44px;
   padding: 0 16px;
   border: 0;
-  border: 1px solid var(--theme-border, #e5e5e5);
   border-radius: 999px;
-  background: var(--theme-surface, #fff);
+  /* 흰 계좌 상자 안이라 테두리 대신 종이색 바탕으로 구분 */
+  background: var(--theme-bg-default, #f5f5f5);
   color: inherit;
   font: inherit;
   font-size: 14px;

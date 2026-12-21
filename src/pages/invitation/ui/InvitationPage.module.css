@@ -11,7 +11,7 @@
   --theme-bg-band: #f7f6f3;
   --theme-bg-blossom: #f6d9d3;
   --theme-bg-tone: #e9e6e1;
-  --theme-surface: #ffffff;
+  --theme-surface: #fbfaf8; /* 종이색(#f7f6f3)보다 아주 조금 밝은 버튼·계좌 상자 바탕 */
   --theme-text-body: #333131;
   --theme-text-heading: #2b2929;
   --theme-text-secondary: #67635e;
