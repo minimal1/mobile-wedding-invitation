@@ -42,8 +42,8 @@ export const weddingConfig: WeddingConfig = {
     {
       title: '지하철',
       lines: [
-        { text: '6호선 고려대역 3번 출구', sub: '도보 약 5분' },
         { text: '1호선 청량리역 2번 출구', sub: '도보 약 15분' },
+        { text: '6호선 고려대역 3번 출구', sub: '도보 약 5분' },
       ],
     },
     {
@@ -53,17 +53,14 @@ export const weddingConfig: WeddingConfig = {
     },
     {
       title: '버스',
-      lines: [{ text: '세종대왕기념관 정류장 하차' }, { text: '간선 201, 273' }, { text: '지선 1226' }],
+      // 버스 번호는 줄마다, 내리는 곳은 셔틀버스처럼 아래 설명 글로 적어요
+      lines: [{ text: '간선 201, 273' }, { text: '지선 1226' }],
+      notes: ['세종대왕기념관 정류장에서 내리세요'],
     },
     {
       title: '자가용',
       lines: [{ text: "내비게이션에 '세종대왕기념관' 검색" }],
       notes: ['기념관 주차장 무료 (약 250대)'],
-    },
-    {
-      title: '피로연',
-      lines: [{ text: '혼례장 뒤편 세종대왕기념관 2층' }],
-      notes: ['로비 오른쪽 계단으로 올라오세요'],
     },
   ],
 

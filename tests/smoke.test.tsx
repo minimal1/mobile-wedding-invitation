@@ -34,6 +34,7 @@ describe('모든 페이지가 빈 화면 없이 그려진다', () => {
     expect(screen.getByLabelText(/결혼식/)).toBeTruthy();
     expect(screen.getByText('네이버 지도')).toBeTruthy();
     expect(screen.queryByText('티맵')).toBeNull();
+    expect(screen.queryByText('피로연')).toBeNull();
   });
 
   it('예전 큰 글씨 주소(#/elder)로 들어와도 청첩장이 보인다', async () => {
