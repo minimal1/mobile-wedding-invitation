@@ -1,6 +1,7 @@
+/* 섹션 사이 간격: 아래 여백 + 바깥 여백 + 위 여백 = 120px (예전 180px의 2/3) */
 .section {
-  padding: 60px 28px;
-  margin-top: 60px;
+  padding: 40px 28px;
+  margin-top: 40px;
 }
 
 .label {
