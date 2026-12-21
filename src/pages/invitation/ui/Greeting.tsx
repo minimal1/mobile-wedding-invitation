@@ -61,11 +61,13 @@ export function Greeting() {
     <Section label="모시는 글" title="소중한 분들을 초대합니다">
       <PoemBlock poem={poem} />
       <div className={styles.body}>
-        <p className={styles.lead}>
-          {greetingTitle.join(' ')}
-          <br />
-          {greetingSub.join(' ')}
-        </p>
+        {greetingTitle.length + greetingSub.length > 0 && (
+          <p className={styles.lead}>
+            {greetingTitle.join(' ')}
+            {greetingTitle.length > 0 && greetingSub.length > 0 && <br />}
+            {greetingSub.join(' ')}
+          </p>
+        )}
         {greeting.map((line) => (
           <p key={line}>{line}</p>
         ))}
