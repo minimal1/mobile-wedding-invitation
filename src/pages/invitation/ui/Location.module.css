@@ -62,7 +62,7 @@
   fill: var(--theme-text-body);
 }
 
-/* 흰 바탕 + 옅은 테두리 버튼 */
+/* 테두리 없이 흰 바탕만으로 구분하는 버튼 */
 .copy,
 .apps a {
   display: inline-flex;
@@ -70,7 +70,7 @@
   justify-content: center;
   gap: 6px;
   min-height: 48px;
-  border: 1px solid var(--theme-border);
+  border: 0;
   border-radius: 10px;
   background: var(--theme-surface);
   color: var(--theme-text-body);
