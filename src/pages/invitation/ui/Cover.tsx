@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { formatWeddingDate, formatWeddingTime, weddingConfig } from '@/entities/wedding';
-import { coverPhoto, PhotoImage } from '@/entities/photo';
+import { coverPhoto, coverViewer, PhotoImage } from '@/entities/photo';
 import { Lightbox } from './Lightbox';
 import styles from './Cover.module.css';
 
@@ -25,10 +25,10 @@ export function Cover() {
         <span className="sr-only"> 결혼합니다</span>
       </h1>
 
-      <button type="button" className={styles.photoWrap} onClick={() => setOpen(0)} aria-label="표지 사진 크게 보기">
+      <button type="button" className={styles.photoWrap} onClick={() => setOpen(coverViewer.start)} aria-label="표지 사진 크게 보기">
         <PhotoImage photo={coverPhoto} variant="full" className={styles.photo} />
       </button>
-      <Lightbox photos={[coverPhoto]} index={open} onClose={() => setOpen(null)} />
+      <Lightbox photos={coverViewer.photos} index={open} onClose={() => setOpen(null)} />
 
       <p className={styles.when}>
         {formatWeddingDate(dateTime)} {formatWeddingTime(dateTime)}

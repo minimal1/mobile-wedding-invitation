@@ -8,7 +8,7 @@ import type { Photo } from '../model/types';
  * 표지와 갤러리 순서를 정합니다 (docs/drive-photo-sync.md). 그 순서가 ./drive-order.ts 에 들어와요.
  * 순서에 없는 사진은 맨 뒤에 파일 이름 순으로 붙습니다. 사진이 없으면 플레이스홀더가 보입니다.
  */
-import { galleryOrder } from './drive-order';
+import { coverName, galleryOrder } from './drive-order';
 const fulls = import.meta.glob<string>('/src/entities/photo/config/files/full/*.{jpg,jpeg,png,webp,avif}', {
   eager: true,
   import: 'default',
@@ -47,3 +47,11 @@ const placeholders: Photo[] = Array.from({ length: 12 }, (_, i) => ({
 
 export const galleryPhotos: Photo[] = real.length > 0 ? real : placeholders;
 export const coverPhoto: Photo = { id: 'cover', full: Object.values(covers)[0], label: '대표 사진' };
+
+/**
+ * 표지를 눌렀을 때 크게 보기에 넘길 사진들과 처음 보여줄 번호.
+ * 표지 사진이 갤러리에도 있으면 갤러리의 그 사진부터, 없으면 표지를 맨 앞에 두고 갤러리로 이어집니다.
+ */
+const coverIndex = real.findIndex((p) => p.id === coverName);
+export const coverViewer: { photos: Photo[]; start: number } =
+  coverIndex >= 0 ? { photos: real, start: coverIndex } : { photos: [coverPhoto, ...real], start: 0 };
