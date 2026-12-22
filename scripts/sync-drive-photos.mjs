@@ -130,7 +130,8 @@ const ordered = gallery.filter((f) => inGallery.includes(f)).map((f) => base(f.s
 await writeFile(
   ORDER_TS,
   `// 배포 때 드라이브 '모청사진' 폴더의 order.json 으로 자동으로 채워지는 파일이에요. 직접 고치지 마세요.\n` +
-    `// 여기 없는 사진은 맨 뒤에 파일 이름 순서로 붙어요.\nexport const galleryOrder: string[] = ${JSON.stringify(ordered, null, 2)};\n`,
+    `// 여기 없는 사진은 맨 뒤에 파일 이름 순서로 붙어요.\nexport const galleryOrder: string[] = ${JSON.stringify(ordered, null, 2)};\n` +
+    `// 표지로 쓴 사진의 이름. 표지를 누르면 갤러리의 이 사진부터 크게 보여요.\nexport const coverName: string = ${JSON.stringify(cover ? base(cover.safe) : '')};\n`,
 );
 console.log(`드라이브에서 ${images.length}장 받음${cover ? `, 표지: ${cover.safe}` : ''}, 갤러리 순서: ${ordered.join(' → ') || '파일 이름 순'}. 웹용으로 줄입니다.\n`);
 

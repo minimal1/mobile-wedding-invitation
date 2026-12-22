@@ -71,10 +71,3 @@
   color: var(--theme-text-muted);
   font-variant-numeric: tabular-nums;
 }
-
-.strip:focus-visible,
-.item:focus-visible,
-.arrow:focus-visible {
-  outline: 3px solid var(--theme-accent);
-  outline-offset: -3px;
-}

@@ -36,9 +36,10 @@ a {
   touch-action: manipulation;
 }
 
+/* 눌렀을 때나 사진 크게 보기를 닫았을 때 버튼에 색 테두리가 남지 않게 합니다 */
+:focus,
 :focus-visible {
-  outline: 3px solid var(--theme-accent, #9c5560);
-  outline-offset: 2px;
+  outline: none;
 }
 
 /* 화면에는 안 보이고 화면 낭독기만 읽는 글자 */
