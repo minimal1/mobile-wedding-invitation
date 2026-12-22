@@ -38,7 +38,13 @@
 }
 
 /* 사진은 좌우 여백을 두고, 모서리는 둥글리지 않습니다 */
+/* 누르면 크게 보기: 버튼 모양 없이 사진만 보이게 */
 .photoWrap {
+  display: block;
+  width: calc(100% - 80px);
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
   margin: 48px 40px 0;
   aspect-ratio: 9 / 10;
   overflow: hidden;

@@ -61,24 +61,30 @@ export function Lightbox({ photos, index, onClose }: Props) {
           </div>
         ))}
       </div>
-      <p className={styles.counter}>
-        {current + 1} / {photos.length}
-      </p>
+      {photos.length > 1 && (
+        <p className={styles.counter}>
+          {current + 1} / {photos.length}
+        </p>
+      )}
       <button type="button" className={styles.close} onClick={() => dialogRef.current?.close()} aria-label="닫기">
         ×
       </button>
-      <button type="button" className={`${styles.nav} ${styles.prev}`} onClick={() => go(-1)} disabled={current === 0} aria-label="이전 사진">
-        ‹
-      </button>
-      <button
-        type="button"
-        className={`${styles.nav} ${styles.next}`}
-        onClick={() => go(1)}
-        disabled={current === photos.length - 1}
-        aria-label="다음 사진"
-      >
-        ›
-      </button>
+      {photos.length > 1 && (
+        <>
+          <button type="button" className={`${styles.nav} ${styles.prev}`} onClick={() => go(-1)} disabled={current === 0} aria-label="이전 사진">
+            ‹
+          </button>
+          <button
+            type="button"
+            className={`${styles.nav} ${styles.next}`}
+            onClick={() => go(1)}
+            disabled={current === photos.length - 1}
+            aria-label="다음 사진"
+          >
+            ›
+          </button>
+        </>
+      )}
     </dialog>
   );
 }
