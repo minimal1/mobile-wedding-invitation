@@ -20,7 +20,7 @@ React 19 + Vite 8 + TypeScript 7 + FSD 로 다시 만든 정적 사이트입니�
   - `bgm`: `public/` 에 mp3 를 넣고 `'./bgm.mp3'` 처럼 입력 (비우면 버튼 숨김)
   - `kakaoAppKey`: 카카오 JavaScript 키 (비우면 카카오 버튼 숨김)
 - 카카오톡 미리보기 제목/설명: `index.html` 의 `<title>`, `og:*` / 이미지: `public/og.png` (1200×630)
-  - `og:image`, `og:url` 은 배포 주소(https://minimal1.github.io/mobile-wedding-invitation/) 기준 전체 주소로 적어야 미리보기에 뜹니다
+  - `og:image`, `og:url` 은 배포 주소(https://minimal.is-an.ai/) 기준 전체 주소로 적어야 미리보기에 뜹니다
 - 사진: `photos-original/` 에 원본을 넣고 `npm run photos` (대표 사진은 파일 이름을 `main` 으로 시작)
 - 갤러리 사진은 구글 드라이브 '모청사진' 폴더에서 매일 자동으로 가져와요 (설정: [docs/drive-photo-sync.md](docs/drive-photo-sync.md)). 표지와 갤러리 순서는 그 폴더의 `order.json` 으로 정해요
 
@@ -36,6 +36,7 @@ npm run build
 ## 배포
 `main` 에 push 하거나 매일 새벽 4시(한국시간)에 `.github/workflows/deploy.yml` 이 테스트·FSD 검사·드라이브 사진 가져오기·빌드 후 GitHub Pages 에 올립니다.
 저장소 Settings → Pages → Source 를 **GitHub Actions** 로 한 번 설정해 주세요.
+청첩장 주소는 https://minimal.is-an.ai/ 입니다. [is-an.ai](https://github.com/is-an-ai-org/is-an.ai) 의 `records/minimal.json` 이 `minimal1.github.io` 를 가리키고, 저장소 Settings → Pages → Custom domain 에 `minimal.is-an.ai` 를 넣어 연결합니다. 예전 주소(https://minimal1.github.io/mobile-wedding-invitation/)로 들어와도 새 주소로 넘어갑니다.
 
 ## 구조 (FSD)
 ```
