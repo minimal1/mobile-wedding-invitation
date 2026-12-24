@@ -1,7 +1,7 @@
 import { showToast } from './toast';
 
-/** 클립보드 복사 + 토스트. 일부 인앱 브라우저용 폴백 포함 */
-export async function copyText(text: string, done = '복사되었습니다') {
+/** 클립보드 복사 + 토스트. 일부 인앱 브라우저용 폴백 포함. done 에 false 를 주면 토스트 없이 복사만 */
+export async function copyText(text: string, done: string | false = '복사되었습니다') {
   try {
     await navigator.clipboard.writeText(text);
   } catch {
@@ -15,5 +15,5 @@ export async function copyText(text: string, done = '복사되었습니다') {
     document.execCommand('copy');
     ta.remove();
   }
-  showToast(done);
+  if (done) showToast(done);
 }

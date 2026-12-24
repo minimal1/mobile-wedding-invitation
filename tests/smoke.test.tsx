@@ -40,6 +40,8 @@ describe('모든 페이지가 빈 화면 없이 그려진다', () => {
     expect(screen.getByRole('button', { name: '표지 사진 크게 보기' })).toBeTruthy();
     expect(screen.getByRole('button', { name: `${weddingConfig.venue.address} 주소 복사` })).toBeTruthy();
     expect(screen.queryByText('주소 복사하기')).toBeNull();
+    expect(screen.getByRole('button', { name: '공유하기' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: '청첩장 주소 복사' })).toBeNull();
   });
 
   it('예전 큰 글씨 주소(#/elder)로 들어와도 청첩장이 보인다', async () => {
