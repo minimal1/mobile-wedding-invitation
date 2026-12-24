@@ -12,7 +12,3 @@ export function mapLinks(venue: Venue) {
     { key: 'kakao', label: '카카오맵', href: `https://map.kakao.com/link/search/${q}` },
   ];
 }
-
-/** API 키 없이 쓸 수 있는 구글 지도 임베드 주소 */
-export const mapEmbedUrl = (venue: Venue) =>
-  `https://maps.google.com/maps?q=${encodeURIComponent(`${venue.address} ${venue.name}`)}&z=16&output=embed`;

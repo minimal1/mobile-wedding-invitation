@@ -22,6 +22,12 @@ export interface Venue {
   hall: string;
   address: string;
   tel: string;
+  /**
+   * 카카오맵 '약도' 삽입 값. 키 발급 없이 카카오맵에서 만듭니다.
+   * 카카오맵 → 장소 검색 → 약도 → 노출정보 모두 끄기 → 소스 생성하기 →
+   * 생성된 소스의 timestamp 와 key 두 값을 옮겨 적으면 됩니다.
+   */
+  kakaoMap: { timestamp: string; key: string };
 }
 
 export interface TransportLine {

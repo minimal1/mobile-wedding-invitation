@@ -32,6 +32,7 @@ export const weddingConfig: WeddingConfig = {
     hall: '전통혼례',
     address: '서울특별시 동대문구 회기로 56',
     tel: '02-960-1700',
+    kakaoMap: { timestamp: '1798131425491', key: '7aho9bjd59i' },
   },
 
   transport: [
