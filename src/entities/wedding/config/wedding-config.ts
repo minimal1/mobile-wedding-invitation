@@ -102,6 +102,9 @@ export const weddingConfig: WeddingConfig = {
     { title: '인사 · 예필', desc: '하객께 감사의 절을 올리고 혼례를 마칩니다' },
   ],
 
+  // 혼례 순서 바로 아래 작은 안내 카드. 빈 문자열이면 숨깁니다
+  ceremonyNote: '예식 전후로 커피차를 준비했어요. 편하게 들러 주세요.',
+
   accounts: {
     groom: [
       { relation: '신랑', bank: 'OO은행', number: '000-0000-0000-00', holder: '전철민' },

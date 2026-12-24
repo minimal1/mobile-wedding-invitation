@@ -93,6 +93,8 @@ export interface WeddingConfig {
   poem: Poem;
   /** 혼례 순서 (홀기). 비우면 식순 구역을 숨깁니다 */
   ceremony: CeremonyStep[];
+  /** 혼례 순서 바로 아래 작은 안내 카드 (예: 커피차 안내). 비우면 숨깁니다 */
+  ceremonyNote: string;
   accounts: { groom: Account[]; bride: Account[] };
   /** 배경음악 파일 경로 (public/ 기준). 비우면 버튼이 숨겨집니다 */
   bgm: string;
