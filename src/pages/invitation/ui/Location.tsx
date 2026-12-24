@@ -54,18 +54,21 @@ export function Location() {
     <Section label="길 안내" title="오시는 길">
       <div className={styles.venue}>
         <p className={styles.venueName}>{venue.name}</p>
-        <p className={styles.address}>{venue.address}</p>
+        <button
+          type="button"
+          className={styles.address}
+          onClick={() => copyText(venue.address, '주소가 복사되었습니다')}
+          aria-label={`${venue.address} 주소 복사`}
+        >
+          {venue.address}
+          <Icon name="copy" size={15} />
+        </button>
         <a className={styles.tel} href={`tel:${venue.tel}`}>
           전화 {venue.tel}
         </a>
       </div>
 
       {venue.routeMap && <RouteMap route={venue.routeMap} />}
-
-      <button type="button" className={styles.copy} onClick={() => copyText(venue.address, '주소가 복사되었습니다')}>
-        <Icon name="copy" size={16} />
-        주소 복사하기
-      </button>
 
       <div className={styles.how}>
         <div className={styles.group}>

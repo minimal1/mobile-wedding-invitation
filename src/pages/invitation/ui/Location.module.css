@@ -8,10 +8,24 @@
   line-height: 1.5;
 }
 
+/* 주소: 글자와 옆의 복사 아이콘 어디를 눌러도 복사 */
 .address {
-  margin-top: 2px;
-  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
   color: var(--theme-text-secondary);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+
+  & svg {
+    flex: none;
+    color: var(--theme-text-muted);
+  }
 }
 
 .tel {
@@ -63,7 +77,6 @@
 }
 
 /* 테두리 없이 흰 바탕만으로 구분하는 버튼 */
-.copy,
 .apps a {
   display: inline-flex;
   align-items: center;
@@ -78,14 +91,6 @@
   font-size: 15px;
   text-decoration: none;
   cursor: pointer;
-}
-
-.copy {
-  width: 100%;
-
-  & svg {
-    color: var(--theme-text-muted);
-  }
 }
 
 /* 교통편: 왼쪽 정렬, 굵은 소제목 + 노선 색 점, 무리 사이 옅은 선 */
