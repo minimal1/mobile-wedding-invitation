@@ -31,7 +31,8 @@ export const weddingConfig: WeddingConfig = {
     name: '세종대왕기념관 궁중의례원',
     hall: '전통혼례',
     address: '서울특별시 동대문구 회기로 56',
-    tel: '02-960-1700',
+    tel: '02-793-4433',
+    kakaoMap: { timestamp: '1798131425491', key: '7aho9bjd59i' },
   },
 
   transport: [

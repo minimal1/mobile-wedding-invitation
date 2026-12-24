@@ -28,7 +28,8 @@ describe('모든 페이지가 빈 화면 없이 그려진다', () => {
     }
     expect(screen.getAllByRole('button', { name: /크게 보기/ }).length).toBeGreaterThan(0);
     expect(screen.getByRole('button', { name: '사진 1 크게 보기' })).toBeTruthy();
-    expect(screen.getByTitle(`${weddingConfig.venue.name} 지도`)).toBeTruthy();
+    expect(screen.getByRole('region', { name: `${weddingConfig.venue.name} 지도` })).toBeTruthy();
+    expect(screen.getByText('카카오맵에서 위치 보기')).toBeTruthy();
     expect(screen.getByText('신랑 측')).toBeTruthy();
     expect(screen.getAllByText(weddingConfig.venue.name).length).toBeGreaterThan(0);
     expect(screen.getByText(weddingConfig.ceremony[2].title)).toBeTruthy();

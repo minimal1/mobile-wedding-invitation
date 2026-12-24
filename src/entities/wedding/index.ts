@@ -9,4 +9,4 @@ export {
   monthOf,
   msUntil,
 } from './lib/format';
-export { fullName, parentName, mapLinks, mapEmbedUrl } from './lib/names';
+export { fullName, parentName, mapLinks } from './lib/names';
