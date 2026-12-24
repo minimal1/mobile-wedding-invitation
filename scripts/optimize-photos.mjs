@@ -3,7 +3,7 @@
  * photos-original/ 의 원본 → src/entities/photo/config/files/
  *   cover.webp : 파일 이름이 main 으로 시작하는 사진 (긴 변 1600px)
  *   full/      : 긴 변 1600px, WebP q80  (크게 보기용). 파일 이름은 원본 이름 그대로 (확장자만 .webp)
- *   thumb/     : 800×1000 (4:5) 크롭, WebP q75 (갤러리 사진 띠용)
+ *   thumb/     : 800×1000 (4:5) 크롭, WebP q75 (갤러리 격자용, 화면에서는 정사각형으로 잘라 보여요)
  * 갤러리 순서는 src/entities/photo/config/drive-order.ts (드라이브 order.json 에서 생성) 의 파일 이름으로 정합니다.
  * 사용: npm run photos
  */
