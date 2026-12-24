@@ -32,10 +32,6 @@ export const weddingConfig: WeddingConfig = {
     hall: '전통혼례',
     address: '서울특별시 동대문구 회기로 56',
     tel: '02-960-1700',
-    routeMap: {
-      left: { name: '고려대역', note: '도보 약 5분 · 셔틀' },
-      right: { name: '청량리역', note: '도보 약 15분 · 셔틀' },
-    },
   },
 
   transport: [

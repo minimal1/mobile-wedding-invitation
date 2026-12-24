@@ -22,15 +22,6 @@ export interface Venue {
   hall: string;
   address: string;
   tel: string;
-  /** 오시는 길의 선 약도: 왼쪽·오른쪽 역과 예식장까지 가는 방법 (비우면 약도를 숨깁니다) */
-  routeMap?: { left: RouteStop; right: RouteStop };
-}
-
-export interface RouteStop {
-  /** 예: 고려대역 */
-  name: string;
-  /** 선 위에 보이는 설명. 예: 도보 약 10분 */
-  note: string;
 }
 
 export interface TransportLine {

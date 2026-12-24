@@ -8,10 +8,24 @@
   line-height: 1.5;
 }
 
+/* 주소: 글자와 옆의 복사 아이콘 어디를 눌러도 복사 */
 .address {
-  margin-top: 2px;
-  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
   color: var(--theme-text-secondary);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+
+  & svg {
+    flex: none;
+    color: var(--theme-text-muted);
+  }
 }
 
 .tel {
@@ -24,95 +38,101 @@
   text-decoration: none;
 }
 
-/* 선 약도: 2px 선, 예식장 점만 연지빛 */
+/* 움직일 수 있는 지도: 둥근 모서리 카드 */
+.mapCard {
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--theme-bg-tone);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.08);
+}
+
 .map {
   display: block;
   width: 100%;
-  height: auto;
-  margin: 40px 0 32px;
-  overflow: visible;
-  color: var(--theme-text-body);
-
-  & line {
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-  }
-  & text {
-    font-size: 13px;
-    font-weight: 400;
-    text-anchor: middle;
-    fill: var(--theme-text-secondary);
-  }
-}
-
-.stop {
-  fill: var(--theme-bg-default);
-  stroke: currentColor;
-  stroke-width: 2;
-}
-
-.here {
-  fill: var(--theme-accent);
-}
-
-.map .hereLabel {
-  font-size: 14px;
-  font-weight: 500;
-  fill: var(--theme-text-body);
-}
-
-/* 테두리 없이 흰 바탕만으로 구분하는 버튼 */
-.copy,
-.apps a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 48px;
+  aspect-ratio: 4 / 3;
   border: 0;
-  border-radius: 10px;
-  background: var(--theme-surface);
-  color: var(--theme-text-body);
-  font: inherit;
-  font-size: 15px;
-  text-decoration: none;
-  cursor: pointer;
 }
 
-.copy {
-  width: 100%;
+/* 지도 앱: 한 줄짜리 둥근 막대 안에 칸을 나눠서 */
+.apps {
+  display: flex;
+  width: fit-content;
+  margin: 16px auto 0;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--theme-surface);
 
-  & svg {
-    color: var(--theme-text-muted);
+  & a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    color: var(--theme-text-body);
+    font-size: 15px;
+    text-decoration: none;
+  }
+  & a + a {
+    position: relative;
+  }
+  & a + a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 1px;
+    height: 14px;
+    translate: 0 -50%;
+    background: var(--theme-border);
   }
 }
 
-/* 교통편: 왼쪽 정렬, 굵은 소제목 + 노선 색 점, 무리 사이 옅은 선 */
+/* 교통편: 접고 펼치는 상자. 테두리 없이 흰 바탕으로만 구분 */
 .how {
-  margin-top: 40px;
+  display: grid;
+  gap: 10px;
+  margin-top: 32px;
   text-align: left;
 }
 
 .group {
-  padding: 22px 0;
+  border-radius: 12px;
+  background: var(--theme-surface);
 
-  & + & {
-    border-top: 1px solid var(--theme-line);
-  }
-  & h3 {
-    margin-bottom: 8px;
+  & summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 18px;
     font-size: 16px;
     font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+  & summary::-webkit-details-marker {
+    display: none;
+  }
+  & summary svg {
+    color: var(--theme-text-muted);
+    transition: rotate 0.2s;
+  }
+  &[open] summary svg {
+    rotate: 180deg;
   }
   & ul {
+    padding: 0 18px;
     list-style: none;
+  }
+  & > :last-child {
+    padding-bottom: 18px;
   }
   & li {
     position: relative;
     padding-left: 18px;
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.75;
+    color: var(--theme-text-secondary);
   }
   & li::before {
     content: '';
@@ -129,20 +149,9 @@
   }
 }
 
-.hint {
-  font-size: 15px;
-  color: var(--theme-text-secondary);
-}
-
-.apps {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 12px;
-}
-
 .note {
-  margin-top: 6px;
+  margin-top: 4px;
+  padding: 0 18px;
   font-size: 15px;
   color: var(--theme-text-secondary);
 }
