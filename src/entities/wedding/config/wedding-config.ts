@@ -93,7 +93,7 @@ export const weddingConfig: WeddingConfig = {
     ],
   },
 
-  // 전통혼례 순서 7단계 (설명은 예전 청첩장 문구, 신행행렬만 궁중의례원 안내를 줄여 씀)
+  // 전통혼례 순서 8단계 (설명은 예전 청첩장 문구, 신행행렬만 궁중의례원 안내를 줄여 씀)
   ceremony: [
     { title: '신행행렬', desc: '신랑 신부가 가마를 타고 혼례 길에 나섭니다' },
     { title: '친영례', desc: '신랑이 신부를 맞이하러 갑니다' },
@@ -102,6 +102,7 @@ export const weddingConfig: WeddingConfig = {
     { title: '서천지례', desc: '하늘과 땅에 부부의 연을 맹세합니다' },
     { title: '서배우례', desc: '술잔을 나누며 서로에게 맹세합니다' },
     { title: '합근지례', desc: '표주박 잔을 합쳐 한 몸이 됨을 약속합니다' },
+    { title: '인사 · 예필', desc: '하객께 감사의 절을 올리고 혼례를 마칩니다' },
   ],
 
   accounts: {
