@@ -15,7 +15,7 @@ const LINE_COLORS: [RegExp, string][] = [
 const lineColor = (text: string) => LINE_COLORS.find(([re]) => re.test(text))?.[1];
 
 /**
- * 5. 오시는 길: 예식장 이름·주소(누르면 복사)·전화 → 움직일 수 있는 카카오맵 약도 → 지도 앱 버튼 한 줄
+ * 5. 오시는 길: 예식장 이름·주소(누르면 복사)·그 바로 아래 전화 → 움직일 수 있는 카카오맵 약도 → 지도 앱 버튼 한 줄
  * → 교통편을 접고 펼치는 상자로 (처음엔 모두 펼친 채)
  */
 export function Location() {
