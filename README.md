@@ -42,7 +42,7 @@ src/
   app/        라우터(해시), 전역 스타일
   pages/      invitation(청첩장, 섹션 컴포넌트 포함)
   widgets/    account-list (두 페이지 공용 계좌 아코디언)
-  features/   share-invitation (공유하기/청첩장 주소 복사/카카오톡)
+  features/   share-invitation (공유하기, 공유 창이 없으면 주소 복사 / 카카오톡)
   entities/   wedding (정보·날짜 포맷), photo (사진 목록·이미지)
   shared/     ui(Section: 머리말·제목·보조 문구 위계, Toaster, Petals), lib(복사, 토스트, 타이머), config(경로)
 ```
