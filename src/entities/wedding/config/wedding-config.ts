@@ -45,8 +45,9 @@ export const weddingConfig: WeddingConfig = {
     },
     {
       title: '셔틀버스',
-      lines: [{ text: '1호선 청량리역 2번 출구' }, { text: '6호선 고려대역 3번 출구 앞' }],
-      notes: ['운행 시간 OO'],
+      // 셔틀은 청량리역에서만 운행해요 (고려대역 셔틀은 없음)
+      lines: [{ text: '1호선 청량리역 2번 출구' }],
+      notes: ['예식 1시간 전부터 10~15분마다 운행해요'],
     },
     {
       title: '버스',
