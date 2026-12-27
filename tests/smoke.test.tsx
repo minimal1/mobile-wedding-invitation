@@ -42,6 +42,9 @@ describe('모든 페이지가 빈 화면 없이 그려진다', () => {
     expect(screen.queryByText('주소 복사하기')).toBeNull();
     expect(screen.getByRole('button', { name: '공유하기' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: '청첩장 주소 복사' })).toBeNull();
+    expect(screen.getByText('예식 1시간 전부터 10~15분 간격 운행')).toBeTruthy();
+    expect(screen.queryByText('6호선 고려대역 3번 출구 앞')).toBeNull();
+    expect(screen.queryByText(/커피차/)).toBeNull();
   });
 
   it('예전 큰 글씨 주소(#/elder)로 들어와도 청첩장이 보인다', async () => {
