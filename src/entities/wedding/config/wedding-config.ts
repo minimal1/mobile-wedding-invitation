@@ -35,6 +35,7 @@ export const weddingConfig: WeddingConfig = {
     kakaoMap: { timestamp: '1798131425491', key: '7aho9bjd59i' },
   },
 
+  // 오시는 길 문구는 동사 대신 명사로 끝내요 (예: '정류장 하차', '10~15분 간격 운행')
   transport: [
     {
       title: '지하철',
@@ -47,13 +48,13 @@ export const weddingConfig: WeddingConfig = {
       title: '셔틀버스',
       // 셔틀은 청량리역에서만 운행해요 (고려대역 셔틀은 없음)
       lines: [{ text: '1호선 청량리역 2번 출구' }],
-      notes: ['예식 1시간 전부터 10~15분마다 운행해요'],
+      notes: ['예식 1시간 전부터 10~15분 간격 운행'],
     },
     {
       title: '버스',
       // 버스 번호는 줄마다, 내리는 곳은 셔틀버스처럼 아래 설명 글로 적어요
       lines: [{ text: '간선 201, 273' }, { text: '지선 1226' }],
-      notes: ['세종대왕기념관 정류장에서 내리세요'],
+      notes: ['세종대왕기념관 정류장 하차'],
     },
     {
       title: '자가용',
